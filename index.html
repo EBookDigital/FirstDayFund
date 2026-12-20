@@ -47,12 +47,13 @@
   </header>
   <main class="wrap">
     <div id="loading" role="status">Loading the local forecast model…</div>
+    <button class="primary" id="retry" hidden>Reload simulation</button>
     <noscript>This simulation needs JavaScript to calculate the forecast.</noscript>
     <div id="application" hidden>
       <div class="intro line">
         <div>
           <h1>Fund their first day</h1>
-          <p>Our AI forecasts stray arrivals to estimate first-day care costs at one Austin shelter.</p>
+          <p>AI predicts stray arrivals to estimate first-day care at one Austin shelter. Commitments and simulated gifts reduce the remaining gap. <strong>No real money moves.</strong></p>
         </div>
         <div class="week">
           <label for="week" id="week-label">Historical week</label>
@@ -68,6 +69,7 @@
         <button class="text-btn reset"><svg class="icon"><use href="#reset"/></svg>Reset to original</button>
       </div>
       <div id="status" class="sr" role="status" aria-atomic="true"></div>
+      <a class="jump" href="#appeal"><strong id="jump-balance"></strong><span>View appeal ↓</span></a>
       <div class="layout">
         <div class="planning">
           <section aria-labelledby="forecast-title">
@@ -148,7 +150,7 @@
                 <div class="history">Last 4 weeks <span id="Dog-history"></span></div>
               </article>
             </div>
-            <p class="explain"><svg class="icon"><use href="#info"/></svg>Each range aims to cover 80% of weeks. Actual arrivals can fall outside it.</p>
+            <p class="explain"><svg class="icon"><use href="#info"/></svg>Each range aims for 80% coverage. In 55 test weeks, 40 cat counts and 45 dog counts fell inside.</p>
           </section>
           <section class="surface budget" aria-labelledby="budget-title">
             <div class="line section-heading">
@@ -160,11 +162,16 @@
               <div><dt><svg class="icon"><use href="#dog"/></svg>Dog care <span id="Dog-rate"></span></dt><dd id="Dog-cost"></dd></div>
               <div class="total"><dt>Estimated care cost</dt><dd id="total"></dd></div>
               <div><dt>Existing commitments <span class="tag" id="mode"></span></dt><dd id="committed"></dd></div>
-              <div><dt>Simulated gifts</dt><dd id="gifts"></dd></div>
+              <div><dt>Confirmed simulated gifts</dt><dd id="gifts"></dd></div>
             </dl>
+            <details id="scenarios">
+              <summary>What if arrivals differ?</summary>
+              <p>Illustrative care cost <strong id="care-span"></strong></p>
+              <p>We price both low counts together, then both high counts, using the displayed ranges and fictional unit costs. These scenarios have no joint 80% guarantee. The appeal still uses the central forecasts.</p>
+            </details>
           </section>
         </div>
-        <aside aria-label="Weekly fundraising simulation">
+        <aside id="appeal" tabindex="-1" aria-label="Weekly fundraising simulation">
           <section class="appeal surface">
             <div class="summary">
               <div>
@@ -201,16 +208,18 @@
                   <div><dt>Your simulated gift</dt><dd id="pending"></dd></div>
                   <div><dt>Remaining after gift</dt><dd id="after"></dd></div>
                 </dl>
+                <p class="fee-note" id="review-net"></p>
                 <button id="confirm" class="primary wide"></button>
                 <button id="cancel" class="text-btn wide">Change amount</button>
               </div>
               <div id="receipt" hidden>
                 <h2 tabindex="-1">Simulation receipt</h2>
                 <p id="receipt-text"></p>
+                <p class="fee-note" id="receipt-net"></p>
                 <button id="another" class="primary wide">Simulate another gift</button>
               </div>
               <p id="closed" hidden></p>
-              <p class="safety"><svg class="icon"><use href="#shield"/></svg>Simulation only. No real payment.</p>
+              <p class="safety"><svg class="icon"><use href="#shield"/></svg>$0 raised in real donations. This cap applies only in this browser session.</p>
             </div>
           </section>
           <button id="reveal" class="surface wide" data-open="outcomes">
@@ -262,6 +271,7 @@
   <dialog id="outcomes" aria-labelledby="outcome-title">
     <h2 id="outcome-title">Recorded arrivals</h2>
     <p id="actual-summary"></p>
+    <p class="finding" id="gap-difference"></p>
     <div id="comparisons"></div>
     <h3>First-day funding gap</h3>
     <p id="outcome-costs"></p>

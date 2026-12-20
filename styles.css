@@ -35,7 +35,7 @@ button {
 button:disabled { opacity: .52; cursor: not-allowed; }
 :focus-visible { outline: 3px solid #aa5901; outline-offset: 3px; }
 a, .text-btn { color: var(--green); text-underline-offset: 3px; }
-.text-btn { min-height: 36px; font-size: 14px; }
+.text-btn { min-height: 44px; font-size: 14px; }
 .text-btn:not(:disabled):hover, a:hover { text-decoration: underline; text-underline-offset: 4px; color: #082e24; }
 .wide { width: 100%; }
 .primary {
@@ -55,10 +55,13 @@ a, .text-btn { color: var(--green); text-underline-offset: 3px; }
   padding: 7px 14px; gap: 8px; border-radius: 50px;
 }
 .badge span { width: 7px; height: 7px; background: #3b8463; border-radius: 50%; }
-#loading { padding-block: 72px; }
+#loading { padding-block: 56px 18px; }
+.jump { display: none; }
+#appeal { scroll-margin-top: 12px; }
 .intro { margin: 40px 0 34px; gap: 24px; }
 h1 { font: 500 clamp(42px, 4.35vw, 60px)/1.04 Georgia, "Times New Roman", serif; letter-spacing: -.052em; }
-.intro p { font-size: 16px; color: var(--muted); margin-top: 12px; letter-spacing: -.012em; }
+.intro p { max-width: 72ch; font-size: 16px; color: var(--muted); margin-top: 12px; letter-spacing: -.012em; }
+.intro strong { color: var(--deep); }
 .week { flex-shrink: 0; }
 .week label { color: var(--muted); font-size: 13px; font-weight: 570; }
 .picker { display: grid; align-items: center; margin-top: 6px; }
@@ -102,6 +105,11 @@ h2 { font-size: 22px; font-weight: 650; line-height: 1.25; letter-spacing: -.038
 .budget { padding: 17px 25px 18px; }
 .budget .section-heading { margin-bottom: 7px; }
 .budget h2 { font-size: 20px; }
+details { border-top: 1px solid var(--line); margin-top: 8px; }
+summary { color: var(--green); cursor: pointer; padding: 13px 0; font-size: 15px; font-weight: 620; }
+#scenarios { margin-bottom: -8px; }
+#scenarios p { font-size: 14px; line-height: 1.5; margin-bottom: 10px; color: var(--muted); }
+#care-span { color: var(--deep); }
 dl { font-size: 15px; }
 dl > div { padding: 7px 0; }
 dt { flex-wrap: wrap; gap: 4px 10px; }
@@ -147,6 +155,8 @@ input, .money { padding: 11px 14px; min-width: 0; width: 100%; height: 46px; bac
 input::placeholder { color: #63756d; }
 .error:not(:empty) { margin-top: 12px; color: var(--error); }
 .safety { gap: 6px; justify-content: center; margin-top: 16px; }
+.fee-note, .finding { background: #edf4ed; color: var(--ink); border-radius: 10px; font-size: 14px; line-height: 1.5; padding: 12px 14px; margin-top: 14px; }
+.fee-note { margin-bottom: 18px; }
 #receipt-text, #review dl, #closed { margin-top: 16px; }
 #cancel { margin-top: 8px; }
 #closed { color: var(--green); font-weight: 560; }
@@ -168,7 +178,7 @@ dialog p { font-size: 15px; line-height: 1.55; margin-top: 10px; color: #415c51;
 dialog .fine { margin-block: 12px; }
 dialog dl { margin-top: 10px; }
 dialog dl > div:last-child { font-weight: 650; border-top: 1px solid var(--line); }
-.close { position: absolute; top: 19px; right: 18px; width: 40px; height: 40px; color: var(--muted); }
+.close { position: absolute; top: 17px; right: 16px; width: 44px; height: 44px; color: var(--muted); }
 .close:hover { background: var(--paper); }
 table { border-collapse: collapse; width: 100%; margin-top: 18px; font-size: 14px; font-variant-numeric: tabular-nums; }
 caption { text-align: left; padding-bottom: 5px; }
@@ -182,7 +192,7 @@ thead th { font-size: 13px; color: var(--muted); }
 .commitment-label { margin-top: 20px; }
 .editor input { font-size: 16px; font-weight: 450; }
 .input-grid { display: grid; align-items: center; grid-template-columns: 1.5fr 1fr 1fr; gap: 7px 13px; margin-top: 15px; }
-.input-grid input { height: 40px; text-align: center; }
+.input-grid input { height: 44px; text-align: center; }
 .input-grid b { text-align: center; font-weight: 600; }
 .input-grid span:not(:first-child) { font-weight: 440; }
 .editor-status { margin: 16px 0; padding: 12px; font-size: 14px; background: #e9f1e6; border-radius: 10px; text-align: center; font-weight: 580; }
@@ -223,6 +233,10 @@ input[aria-invalid=true], .money:has([aria-invalid=true]) { border-color: var(--
   .giving .text-btn { font-size: 13px; }
 }
 @media (max-width: 880px) {
+  .jump { display: flex; min-height: 46px; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; background: var(--deep); color: white; border-radius: 12px; text-decoration: none; font-size: 14px; margin: 0 0 14px; }
+  .jump span { flex-shrink: 0; }
+  input { font-size: 16px; }
+  .notice { margin-top: 0; }
   .wrap { width: min(660px, 92%); }
   .masthead .wrap { height: 66px; }
   .brand { font-size: 24px; }
@@ -244,15 +258,13 @@ input[aria-invalid=true], .money:has([aria-invalid=true]) { border-color: var(--
   .brand { font-size: 21px; gap: 6px; letter-spacing: -.75px; }
   .brand svg { width: 29px; }
   .nav { gap: 6px; }
-  .nav button { width: 35px; }
-  .nav button span { display: none; }
-  .badge { padding: 6px 9px; gap: 5px; font-size: 11px; }
-  .badge span { width: 6px; height: 6px; }
+  .nav .badge { display: none; }
+  .nav button { white-space: nowrap; }
   .intro { margin: 25px 0 16px; gap: 17px; }
   h1 { font-size: clamp(35px, 9.6vw, 44px); }
   .intro p { font-size: 15px; margin-top: 8px; }
   .week label { max-width: 120px; }
-  select { height: 43px; padding: 0 31px 0 36px; font-size: 14px; }
+  select { height: 44px; padding: 0 31px 0 36px; font-size: 14px; }
   .picker svg { margin-inline: 10px; width: 17px; }
   .notice { padding: 8px 10px; font-size: 13px; }
   .notice button { font-size: 12px; }
@@ -298,8 +310,7 @@ input[aria-invalid=true], .money:has([aria-invalid=true]) { border-color: var(--
   footer { font-size: 12px; }
 }
 @media (max-width: 380px) {
-  .badge { font-size: 10px; }
-  .badge span { display: none; }
+  .nav .icon { display: none; }
   .nav { gap: 0; }
   .brand { font-size: 19px; }
   .brand svg { width: 25px; }

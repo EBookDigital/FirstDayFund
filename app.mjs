@@ -1,6 +1,6 @@
 import {
   calculate, contribute, newSession, parseCount, parseMoney, remaining, reveal,
-  seasonality, validateModel
+  seasonality, validateModel, careScenarios, giftEstimate
 } from './inference.mjs';
 
 const $ = id => document.getElementById(id);
@@ -77,6 +77,7 @@ function readPlan() {
   }
   text('total', usd(result.funding.cost_cents.selected));
   text('committed', usd(result.funding.committed_cents));
+  text('care-span', careScenarios(result.forecasts, costs).map(usd).join(' – '));
 }
 
 function resetPlan() {
@@ -135,8 +136,17 @@ function refresh(original = false) {
     document.querySelector('[data-open="' + dialog.id + '"]').disabled = !!problem && dialog !== problem;
   }
   $('notice').classList.toggle('invalid', !result);
+  $('scenarios').hidden = !result;
+  if (!result) text('care-span', '');
   text('status', message);
   renderGift();
+}
+
+function netExample(amount) {
+  const { fee, admin, net } = giftEstimate(amount);
+  return 'Example for this gift only. After ' + usd(fee) + ' processing (3% + $0.30) and ' +
+    usd(admin) + ' administration (5%), ' + usd(net) + ' would reach care.' +
+    (fee + admin > amount ? ' Costs exceed the gift.' : '') + ' The cap uses the full gift.';
 }
 
 function renderGift() {
@@ -144,6 +154,7 @@ function renderGift() {
   const total = result?.funding.cost_cents.selected ?? 0;
   const percent = !result ? 0 : !need ? 100 : Math.min(99, Math.round(100 * (total - need) / total));
   text('gap', result ? usd(need) : '—');
+  text('jump-balance', !result ? 'Check inputs' : need ? usd(need) + ' left' : 'Fully covered');
   $('gap').classList.toggle('long', $('gap').textContent.length > 7);
   text('need-label', result && !need ? 'Fully covered' : 'Still needed');
   text('gifts', usd(session.gifts));
@@ -163,9 +174,11 @@ function renderGift() {
   $('closed').hidden = !result || !!need;
   $('another').hidden = !need;
   for (const b of presets) b.disabled = Number(b.dataset.amount) * 100 > need;
-  text('closed', 'Appeal closed. The estimated first-day care cost is fully covered in this simulation.');
+  text('closed', 'Appeal closed. The gross target is covered in this simulation. Fees could still leave a care shortfall.');
   text('pending', pending ? usd(pending) : '');
   text('after', pending ? usd(need - pending) : '');
+  text('review-net', pending ? netExample(pending) : '');
+  text('receipt-net', receipt ? netExample(receipt) : '');
   text('confirm', pending ? 'Confirm ' + usd(pending) + ' simulated gift' : '');
   text('receipt-text', receipt ? 'Your simulated gift of ' + usd(receipt) +
     ' brings this session’s total to ' + usd(session.gifts) + '. ' + usd(need) + ' remains.' : '');
@@ -205,6 +218,10 @@ function giftAction(action) {
 
 function showOutcomes() {
   const {counts, gapCents} = reveal(model, replay, session);
+  const delta = originalGap() - gapCents;
+  text('gap-difference', delta === 0 ? 'The original appeal matched the recorded-count gap.' :
+    'Before gifts, the model would have asked for ' + usd(Math.abs(delta)) +
+    (delta < 0 ? ' too little.' : ' too much.'));
   text('actual-summary', weekName(replay.week_start) + ' · ' + counts.Cat + ' cats and ' +
     counts.Dog + ' dogs arrived. Errors use unrounded forecasts.');
   text('outcome-costs', 'Before simulated gifts, using fictional costs of ' + usd(costs.Cat) +
@@ -235,7 +252,7 @@ function setupDialogs() {
     close.addEventListener('click', () => dialog.close());
     dialog.prepend(close);
     if (dialog.id === 'outcomes') dialog.addEventListener('close', () => {
-      for (const id of ['actual-summary', 'comparisons', 'reveal-gaps', 'outcome-costs']) text(id, '');
+      for (const id of ['actual-summary', 'comparisons', 'reveal-gaps', 'outcome-costs', 'gap-difference']) text(id, '');
     });
   }
   for (const button of document.querySelectorAll('[data-open]')) {
@@ -286,10 +303,12 @@ function init(doc) {
 }
 
 setupDialogs();
+$('retry').addEventListener('click', () => location.reload());
 fetch('./model.json').then(response => {
   if (!response.ok) throw new Error('Model unavailable');
   return response.json();
 }).then(init).catch(() => {
   $('loading').setAttribute('role', 'alert');
-  text('loading', 'The forecast model could not load. Serve the app over HTTP with model.json in the same folder, then reload the page.');
+  text('loading', 'The forecast model could not load. Check your connection and try again. Simulated gifts are unavailable until the forecast loads.');
+  $('retry').hidden = false;
 });
