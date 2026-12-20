@@ -1,6 +1,7 @@
 # Project state
 
-**Current stage** — 7 of 8, competition submission materials · 20 December 2026 UTC  
+**Current stage** — 7 of 8, competition submission materials · 20 December 2026 UTC
+
 **Stage status** — PARTIAL
 
 ## Completed and confirmed
@@ -24,9 +25,9 @@ Offline preparation from the two original snapshots reproduced the [DATA_REPORT.
 
 Frozen [model](artifacts/model.json) SHA-256 `265a3cb99fb050b1f8937d5abde3c837f8155809a6dc589b49db2dc22b281b3f`. See [MODEL_REPORT.md](MODEL_REPORT.md) and [src/train_model.py](src/train_model.py).
 
-## Stage 4 application
+## Reproduce
 
-Serve the five [static files](app/) using `python3 -m http.server 3000 --bind 127.0.0.1 --directory app` and open `http://127.0.0.1:3000/`. The 4,257-byte schema 1 model copy matches the canonical artifact.
+See [README](README.md) for commands. Serve [app/](app/) locally with a static HTTP server. Both model copies match.
 
 ## Stage 5 results
 
@@ -47,3 +48,5 @@ Recovered unpublished drafts against `836ad57`. [Notebook](submission/First_Day_
 [Writeup](submission/KAGGLE_WRITEUP.md) revised to 1,348 words including the cost decomposition, eight false appeals, test limitations and updated deployment measurements.
 
 Original 1920 × 1080 cover retained. Reviewed four new [screenshots](submission/media/) from the verified public app, including the paired outcome and methodology views.
+
+[Script](submission/DEMO_SCRIPT.md) and [video](submission/First_Day_Fund_Demo.mp4) use a fresh public recording, 318 narrated words and captions. 173 s at 1080p. Full FFmpeg decode and six Chromium playback points passed. YouTube pending.
