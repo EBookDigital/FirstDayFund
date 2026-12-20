@@ -43,3 +43,5 @@ Human and shelter validation **PENDING**. Invite 5–10 consenting adults and an
 ## Stage 7
 
 Recovered unpublished drafts against `836ad57`. [Notebook](submission/First_Day_Fund.ipynb) refreshed for the optimized app. Two local CPU runs passed, including offline without Node. 22/22 code cells, six figures and exact data/model hashes. Exclude submission materials from the Pages build. No entry submitted.
+
+[Writeup](submission/KAGGLE_WRITEUP.md) revised to 1,348 words including the cost decomposition, eight false appeals, test limitations and updated deployment measurements.
