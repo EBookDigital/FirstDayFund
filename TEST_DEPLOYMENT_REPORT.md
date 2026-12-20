@@ -16,6 +16,7 @@
 
 - `node --test tests/app.test.mjs` on Node 24.22.3 passed the original **13/13**, then **15/15** including two accessibility regressions. Three original replays and the modified pair matched. Maximum absolute error over eight Poisson predictions and 16 continuous endpoints was 5.69 × 10⁻¹⁴ or less. Baselines, whole counts, displayed bounds and tested integer-cent outcomes matched exactly.
 - `python3 -B src/evaluate_economics.py` on CPython 3.12.14 reproduced all [seven scenarios](ECONOMICS_REPORT.md) over 55 paired weeks each. Original weekly gap MAE was $682.11 for ML, $782.29 for B1 and $778.33 for B2. Relative gains ranged from 6.52–12.81% and 4.02–18.44% respectively. No fitting, reselection or data changes.
+- A fresh local clone of the 23 tracked files passed both commands in the same environment. All 21 rows matched the Stage 5 economic table for MAE, mean under- and over-asking, frequencies, ties and zero forecasts. The checkout remained clean. The five-file fallback tree matched the app tree.
 
 | SHA-256 verified locally | Digest |
 |---|---|
