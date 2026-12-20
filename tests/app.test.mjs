@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import {
   calculate, contribute, newSession, parseCount, parseMoney,
-  remaining, reveal, seasonality, validateModel
+  remaining, reveal, seasonality, validateModel, careScenarios, giftEstimate
 } from '../app/inference.mjs';
 
 const read = path => readFileSync(new URL(path, import.meta.url));
@@ -13,6 +13,27 @@ const doc = JSON.parse(bytes);
 const first = doc.replays[0];
 const species = ['Cat', 'Dog'];
 const fixtures = [...doc.replays, doc.modified_input];
+
+test('cost scenarios pair outward bounds without changing the point appeal', () => {
+  const plan = calculate(doc, first.week_start, first.inputs);
+  const original = structuredClone(plan);
+  assert.deepEqual(careScenarios(plan.forecasts, doc.finance.cost_cents), [244000, 609000]);
+  assert.deepEqual(careScenarios(plan.forecasts, {Cat: 3305, Dog: 0}), [66100, 287535]);
+  assert.deepEqual(careScenarios(plan.forecasts, {Cat: 0, Dog: 0}), [0, 0]);
+  assert.throws(() => careScenarios(plan.forecasts, {Cat: -1, Dog: 1}));
+  assert.equal(plan.funding.gap_cents.selected, 127000);
+  assert.deepEqual(plan, original);
+});
+
+test('illustrative fees match the economic assumptions and never alter gross gifts', () => {
+  const firstGift = contribute(newSession(), 'preview', 128800, 3000);
+  assert.deepEqual(giftEstimate(firstGift.pending), {fee: 120, admin: 150, net: 2730});
+  assert.equal(remaining(128800, contribute(firstGift, 'confirm', 128800).gifts), 125800);
+  assert.equal(10 * giftEstimate(1000).net, 8900);
+  assert.deepEqual(giftEstimate(50), {fee: 32, admin: 3, net: 15});
+  assert.equal(giftEstimate(1).net, 0);
+  for (const x of [0, -1, 3.5, NaN, Infinity, 1000000001]) assert.throws(() => giftEstimate(x));
+});
 
 test('the methodology control exposes its visible wording, including in icon-only mode', () => {
   const html = read('../app/index.html').toString();

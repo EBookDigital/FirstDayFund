@@ -47,4 +47,4 @@ Human and shelter validation **PENDING**. No participants or outreach. See [owne
 
 ## Stage 6 recovery
 
-Recovered main `262d43a` and `gh-pages` `87563e4` with identical app trees. Only the state file had tracked edits. Preserved unpublished notebook, Writeup, media and script drafts locally. Later-stage work paused. No application changes were outstanding. Pages still serves main at root. Optimization in progress.
+Recovered main `262d43a` and `gh-pages` `87563e4` with identical app trees. Only the state file had tracked edits. Preserved unpublished notebook, Writeup, media and script drafts locally. Later-stage work paused. No application changes were outstanding. Pages still serves main at root. Verified mobile balance link, fee illustration, cost scenarios and historical gap comparison. 17 Node checks passed. Evidence and public verification pending.

@@ -71,6 +71,27 @@ export function remaining(gap, gifts) {
   return Math.max(0, gap - gifts);
 }
 
+// Stress-test both displayed endpoints together. These never set the appeal.
+export function careScenarios(forecasts, costs) {
+  return [0, 1].map(i => {
+    const cents = species.reduce((total, s) => {
+      const count = forecasts[s].display_interval[i];
+      check(integer(count) && integer(costs[s], 100_000), 'Invalid care assumptions.');
+      return total + count * costs[s];
+    }, 0);
+    check(integer(cents), 'Care scenario exceeds the supported range.');
+    return cents;
+  });
+}
+
+// Stage 5 illustration for one gift only. Half up to a whole cent per item.
+export function giftEstimate(cents) {
+  check(integer(cents, moneyLimit) && cents > 0, 'Use a positive gift in whole cents.');
+  const fee = Math.floor((3 * cents + 50) / 100) + 30;
+  const admin = Math.floor((5 * cents + 50) / 100);
+  return { fee, admin, net: remaining(cents, fee + admin) };
+}
+
 export function calculate(doc, weekStart, inputs, costs = doc.finance.cost_cents, manualCommitment = null) {
   const season = seasonality(weekStart);
   const forecasts = {};
