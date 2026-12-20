@@ -1,7 +1,7 @@
 # Project state
 
-**Current stage** — 6 of 8, testing and public deployment · 20 December 2026 UTC  
-**Stage status** — COMPLETE
+**Current stage** — 6 of 8, competitive optimization · 20 December 2026 UTC  
+**Stage status** — PARTIAL
 
 ## Completed and confirmed
 
@@ -43,6 +43,8 @@ Serve the five [static files](app/) using `python3 -m http.server 3000 --bind 12
 
 [Repository](https://github.com/EBookDigital/FirstDayFund) and [live demo](https://ebookdigital.github.io/FirstDayFund/) verified without login. Merged owner history `6d099a7` with `a273b08` without force. Tested Pages release `d7141b5` uses `main` root with Jekyll exclusions and redirect to `app/`. Published `gh-pages` commit `87563e4` matches `main:app`.
 
-Pages settings API denied writes (403). Owner can select [Pages](https://github.com/EBookDigital/FirstDayFund/settings/pages) → Deploy from a branch → gh-pages → /(root) → Save. Keep HTTPS. Recheck after switching.
+Human and shelter validation **PENDING**. No participants or outreach. See [owner protocol](USER_VALIDATION.md).
 
-Human and shelter validation **PENDING**. Invite 5–10 consenting adults. Owner decides on [shelter outreach](USER_VALIDATION.md). None sent. Stage 7 has not started.
+## Stage 6 recovery
+
+Recovered main `262d43a` and `gh-pages` `87563e4` with identical app trees. Only the state file had tracked edits. Preserved unpublished notebook, Writeup, media and script drafts locally. Later-stage work paused. No application changes were outstanding. Pages still serves main at root. Optimization in progress.
