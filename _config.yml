@@ -1,0 +1,9 @@
+# Keep analysis files out of Pages while the publishing branch is main.
+exclude:
+  - artifacts
+  - data
+  - src
+  - tests
+  - LICENSE
+  - README.md
+  - "*.md"
