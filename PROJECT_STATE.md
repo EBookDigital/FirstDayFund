@@ -34,17 +34,12 @@ Serve the five [static files](app/) using `python3 -m http.server 3000 --bind 12
 - ML had lower pooled MAE in all seven retrospective cases. Gains over B1 ranged from 6.52% to 12.81%, over B2 from 4.02% to 18.44%. Original ML under-asked 29/55 weeks.
 - Static demo estimate $0 per 1,000 monthly active users on GitHub Pages. At 1% giving $10 each, hypothetical $100 gross leaves $89 after assumed fees and administration. Demo raised $0. No partnership or demand validation.
 
-## Stage 6 checkpoint
+## Stage 6 optimization
 
-- [Verification report](TEST_DEPLOYMENT_REPORT.md) records both unchanged hashes and all seven scenarios. Fixed the method button name and explicit live announcements in `app/index.html`. `node --test tests/app.test.mjs` passed 13 original plus two new tests. Four fixtures matched within 5.69e-14 with exact cents.
-- Six local and four public journeys passed in Chromium, Firefox and WebKit at 320–1366 px. Five app files total 59,243 bytes. Verified the 306-byte root redirect, HTTPS, MIME types, identical asset bytes, fresh forecasts and simulated receipts. No physical devices or screen reader tests.
+Recovered main `262d43a` and `gh-pages` `87563e4` with identical app trees. Only this file had tracked edits. Preserved unpublished notebook, Writeup, script and media drafts locally. No later-stage work authorized.
 
-## Public release
+[GitHub](https://github.com/EBookDigital/FirstDayFund) and [public demo](https://ebookdigital.github.io/FirstDayFund/) use Pages on main at root. The redirect opens app/. Keep gh-pages synchronized. Release `13f6b09` added gift fee examples, cost scenarios, mobile appeal access, retry and historical error summaries.
 
-[Repository](https://github.com/EBookDigital/FirstDayFund) and [live demo](https://ebookdigital.github.io/FirstDayFund/) verified without login. Merged owner history `6d099a7` with `a273b08` without force. Tested Pages release `d7141b5` uses `main` root with Jekyll exclusions and redirect to `app/`. Published `gh-pages` commit `87563e4` matches `main:app`.
+Updated evidence and shelter workflow locally. Passed 18 Node tests, seven scenarios and local browser checks. Public deployment verification and documentation in progress.
 
-Human and shelter validation **PENDING**. No participants or outreach. See [owner protocol](USER_VALIDATION.md).
-
-## Stage 6 recovery
-
-Recovered main `262d43a` and `gh-pages` `87563e4` with identical app trees. Only the state file had tracked edits. Preserved unpublished notebook, Writeup, media and script drafts locally. Later-stage work paused. No application changes were outstanding. Pages still serves main at root. Verified mobile balance link, fee illustration, cost scenarios and historical gap comparison. 17 Node checks passed. Evidence and public verification pending.
+Human and shelter validation **PENDING**. No outreach. Use the [owner protocol](USER_VALIDATION.md).

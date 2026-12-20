@@ -255,3 +255,22 @@ test('fresh sessions after forecast and budget edits clear receipt, pending and 
     state = contribute(state, 'preview', gap, 50);
   }
 });
+
+test('evidence in the app matches the published backtest and counts raw events before exclusions', () => {
+  const html = read('../app/index.html').toString().split('<dialog id="method"')[1];
+  const events = read('../data/raw/daily_stray_intakes.csv').toString().trim().split(/\r?\n/)
+    .slice(1).reduce((sum, line) => sum + Number(line.split(',').at(-1).replaceAll('"', '')), 0);
+  assert.equal(events, 117484);
+  assert.ok(html.includes(events.toLocaleString('en-US')));
+  const report = read('../MODEL_REPORT.md').toString();
+  for (const value of ['682.11', '782.29', '778.33', '12.81%', '12.36%', '40/55', '45/55',
+    '24.304', '10.895', '23.305', '10.705', '22.600', '13.109']) {
+    assert.ok(html.includes(value) && report.includes(value), value);
+  }
+  const economics = read('../ECONOMICS_REPORT.md').toString();
+  for (const gain of ['6.52', '12.81', '4.02', '18.44']) {
+    assert.ok(html.includes(gain) && economics.includes(gain + '%'), gain);
+  }
+  assert.match(html, /too little in 29 of 55 weeks/);
+  assert.match(html, /Both models lost to B1/);
+});

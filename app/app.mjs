@@ -250,7 +250,7 @@ function setupDialogs() {
     close.setAttribute('aria-label', 'Close dialog');
     close.innerHTML = '<svg class="icon"><use href="#close"/></svg>';
     close.addEventListener('click', () => dialog.close());
-    dialog.prepend(close);
+    (dialog.querySelector('.dialog-head') || dialog).prepend(close);
     if (dialog.id === 'outcomes') dialog.addEventListener('close', () => {
       for (const id of ['actual-summary', 'comparisons', 'reveal-gaps', 'outcome-costs', 'gap-difference']) text(id, '');
     });
