@@ -2,7 +2,7 @@
 
 **Current stage** — 7 of 8, competition submission materials · 20 December 2026 UTC
 
-**Stage status** — PARTIAL
+**Stage status** — AWAITING USER ACTION
 
 ## Completed and confirmed
 
@@ -15,19 +15,19 @@ One weekly appeal for first-day stray cat and dog care. Browser forecasts drive 
 
 ## Verified inputs
 
-Offline preparation from the two original snapshots reproduced the [DATA_REPORT.md](DATA_REPORT.md) checksum. Preserve all 1,012 rows, date-aligned features and Sunday splits. Each species has 364 train, 45 validation, 42 calibration and 55 test weeks. Eleven unknown days and dependent windows were excluded.
+[Weekly CSV](DATA_REPORT.md) SHA-256 `356799f80d18807687ece70a73128874142ae5daec7f0c62f5685c681a14d9ff` reproduced. Preserve all 1,012 rows, date-aligned features and Sunday splits. Each species has 364 train, 45 validation, 42 calibration and 55 test weeks. Eleven unknown days and dependent windows were excluded.
 
 ## Stage 3 results
 
 - All fits converged. 2022 MAE selected the models. Cat Poisson α=0.01 scored 17.929 and Dog Poisson α=1.0 scored 13.147. Both beat B1 (four-week mean) and B2 (52-week lag). No later refitting.
 - Test MAE was 24.304 for cats and 10.895 for dogs. B1 beat both. The 2023 calibration rank was 35/42. Test coverage reached 40/55 cats and 45/55 dogs. Dog surge performance is unknown. There were no qualifying weeks.
-- Illustrative pooled gap MAE was USD 682.11 versus B1 782.29 and B2 778.33. Opposing biases may offset. No evidence of donation conversion. Reproduction matched the JSON byte-for-byte. Inference agreed within 5.69e-14 and money matched exactly.
+- Illustrative pooled gap MAE was USD 682.11 versus B1 782.29 and B2 778.33. Opposing biases may offset. No evidence of donation conversion. Export reproduced exactly.
 
 Frozen [model](artifacts/model.json) SHA-256 `265a3cb99fb050b1f8937d5abde3c837f8155809a6dc589b49db2dc22b281b3f`. See [MODEL_REPORT.md](MODEL_REPORT.md) and [src/train_model.py](src/train_model.py).
 
 ## Reproduce
 
-See [README](README.md) for commands. Serve [app/](app/) locally with a static HTTP server. Both model copies match.
+Follow [README](README.md). Both model copies match.
 
 ## Stage 5 results
 
@@ -49,4 +49,6 @@ Recovered unpublished drafts against `836ad57`. [Notebook](submission/First_Day_
 
 Original 1920 × 1080 cover retained. Reviewed four new [screenshots](submission/media/) from the verified public app, including the paired outcome and methodology views.
 
-[Script](submission/DEMO_SCRIPT.md) and [video](submission/First_Day_Fund_Demo.mp4) use a fresh public recording, 318 narrated words and captions. 173 s at 1080p. Full FFmpeg decode and six Chromium playback points passed. YouTube pending.
+[Script](submission/DEMO_SCRIPT.md) and [video](submission/First_Day_Fund_Demo.mp4) use a fresh public recording, 318 narrated words and captions. 173 s at 1080p. Full FFmpeg decode and six Chromium playback points passed. Published to [GitHub](https://github.com/EBookDigital/FirstDayFund/tree/main/submission) through `c9d9b27`. All nine content files matched anonymous downloads.
+
+[Checklist](submission/SUBMISSION_CHECKLIST.md) contains the official checks and owner steps. Publish the offline notebook on Kaggle and the MP4 on YouTube. Return both public URLs for verification. No Stage 8 work started.
