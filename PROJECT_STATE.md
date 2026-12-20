@@ -37,10 +37,10 @@ Serve the five [static files](app/) using `python3 -m http.server 3000 --bind 12
 ## Stage 6 checkpoint
 
 - [Verification report](TEST_DEPLOYMENT_REPORT.md) records both unchanged hashes and all seven scenarios. Fixed the method button name and explicit live announcements in `app/index.html`. `node --test tests/app.test.mjs` passed 13 original plus two new tests. Four fixtures matched within 5.69e-14 with exact cents.
-- Six local Chromium, Firefox and WebKit journeys passed across 320–1366 px. Five requests, 59,243 bytes, no external calls. No physical devices or screen reader sessions. Wrangler dry run passed. Git allowlist and LICENSE prepared. Local fallback `gh-pages` commit `87563e4` matches `main:app`.
+- Six local Chromium, Firefox and WebKit journeys passed across 320–1366 px. Five requests, 59,243 bytes, no external calls. No physical devices or screen reader sessions. Wrangler dry run passed. Git allowlist and LICENSE prepared. Local `gh-pages` commit `87563e4` matches `main:app`. All six passed again at the project subpath across Kuala Lumpur and Chicago time zones.
 
 ## Remaining Stage 6 actions
 
-GitHub denied repository creation. No matching remote. Wrangler is unauthenticated. Owner must authorize a blank public repository and Cloudflare Free or use Pages per [README](README.md#owner-publication). Verify public source, HTTPS, assets, hashes, mobile and desktop journeys anonymously. Record links and version before closing Stage 6. No public URLs verified.
+Rechecked GitHub. Creation denied, no matching repository. Wrangler unauthenticated. Owner must authorize an empty public repository and Cloudflare Free or use Pages per [README](README.md#owner-publication). Verify public source, HTTPS, assets, hashes, mobile and desktop journeys anonymously. Record links and version before closing Stage 6. No public URLs verified.
 
 Human and shelter validation **PENDING**. Owner can invite 5–10 consenting adults and independently decide on [shelter outreach](USER_VALIDATION.md). No outreach sent. Stage 7 has not started.
