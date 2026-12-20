@@ -3,6 +3,7 @@ exclude:
   - artifacts
   - data
   - src
+  - submission
   - tests
   - LICENSE
   - README.md

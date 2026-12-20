@@ -1,7 +1,7 @@
 # Project state
 
-**Current stage** — 6 of 8, competitive optimization · 20 December 2026 UTC  
-**Stage status** — COMPLETE
+**Current stage** — 7 of 8, competition submission materials · 20 December 2026 UTC  
+**Stage status** — PARTIAL
 
 ## Completed and confirmed
 
@@ -36,12 +36,10 @@ Serve the five [static files](app/) using `python3 -m http.server 3000 --bind 12
 
 ## Stage 6 optimization
 
-Recovered main `262d43a` and `gh-pages` `87563e4` with identical app trees. Only state edits and local unpublished drafts existed. Drafts preserved.
+[GitHub](https://github.com/EBookDigital/FirstDayFund) and [public demo](https://ebookdigital.github.io/FirstDayFund/) use Pages on main at root. App tree `44febc9` matches gh-pages. [Optimization](STAGE6_OPTIMIZATION_REPORT.md) and [deployment tests](TEST_DEPLOYMENT_REPORT.md) cover HTTPS, simulations, recovery and browser emulation. 18/18 tests, 65,764 asset bytes, 66,070 bytes including redirect, six requests, 770 ms median across five runs.
 
-[GitHub](https://github.com/EBookDigital/FirstDayFund) and [public demo](https://ebookdigital.github.io/FirstDayFund/) use Pages on main at root. The redirect opens app/. Release `13f6b09` added the mobile gap, fees, retry and cost scenarios.
+Human and shelter validation **PENDING**. Invite 5–10 consenting adults and an independent shelter representative using the [protocol](USER_VALIDATION.md). No outreach sent.
 
-[Optimization report](STAGE6_OPTIMIZATION_REPORT.md) and [deployment tests](TEST_DEPLOYMENT_REPORT.md) record the current findings. Release `3bf1e65` added comparison tables and shelter workflow. Public release `a911415` and `gh-pages` `fe70526` share the five-file tree `44febc9`. Verified HTTPS, same-origin assets and interactive forecasts, gifts, recovery and evidence in Chromium, Firefox and WebKit emulation. Physical devices, assistive technology and ten-second comprehension remain unverified.
+## Stage 7
 
-18/18 Node tests and seven economic scenarios passed. Both frozen hashes match. Five app assets total 65,764 bytes. Six requests including redirect total 66,070 bytes. Median of five public runs increased from 727 to 770 ms. No deployment action is required. Metadata and Actions permissions were unavailable.
-
-Human and shelter validation **PENDING**. Owner can invite 5–10 adults and one independent shelter representative using the [anonymous protocol](USER_VALIDATION.md). No outreach sent. Recheck any older draft figures and screenshots only when the next stage is authorized.
+Recovered unpublished drafts against `836ad57`. [Notebook](submission/First_Day_Fund.ipynb) refreshed for the optimized app. Two local CPU runs passed, including offline without Node. 22/22 code cells, six figures and exact data/model hashes. Exclude submission materials from the Pages build. No entry submitted.
