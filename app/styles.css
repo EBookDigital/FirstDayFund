@@ -173,7 +173,6 @@ dialog { width: min(550px, 94%); max-width: none; max-height: 90dvh; border: non
 #method { width: min(670px, 94%); padding-top: 0; scroll-padding-top: 80px; }
 #method .selected { background: #edf4ed; font-weight: 650; }
 #method details { margin-top: 15px; }
-#method details[open] summary { padding-bottom: 0; }
 .dialog-head { position: sticky; top: 0; background: white; display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; padding: 14px 0 9px; border-bottom: 1px solid var(--line); }
 .dialog-head h2 { margin: 0; }
 .dialog-head .close { position: static; border: 1px solid var(--line); border-radius: 50%; flex: none; }

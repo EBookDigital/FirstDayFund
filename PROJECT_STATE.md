@@ -40,6 +40,6 @@ Recovered main `262d43a` and `gh-pages` `87563e4` with identical app trees. Only
 
 [GitHub](https://github.com/EBookDigital/FirstDayFund) and [public demo](https://ebookdigital.github.io/FirstDayFund/) use Pages on main at root. The redirect opens app/. Keep gh-pages synchronized. Release `13f6b09` added gift fee examples, cost scenarios, mobile appeal access, retry and historical error summaries.
 
-Updated evidence and shelter workflow locally. Passed 18 Node tests, seven scenarios and local browser checks. Public deployment verification and documentation in progress.
+Public release `3bf1e65` verified all five app assets, expanded evidence and shelter workflow. Passed 18 Node tests, seven scenarios, public Chromium journeys and Firefox and WebKit checks. Two 35 px expanded controls corrected locally and rechecked. Final timing and reports pending.
 
 Human and shelter validation **PENDING**. No outreach. Use the [owner protocol](USER_VALIDATION.md).
