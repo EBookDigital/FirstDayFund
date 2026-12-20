@@ -1,6 +1,21 @@
 # First Day Fund · Stage 6 verification
 
-**20 December 2026 UTC · COMPLETE.** The public source, HTTPS demo, asset integrity and simulated checkout passed. Direct branch selection remains an owner setting.
+**20 December 2026 UTC · COMPLETE** · [Public application](https://ebookdigital.github.io/FirstDayFund/) · [GitHub](https://github.com/EBookDigital/FirstDayFund)
+
+## Current release
+
+[Main app release a911415](https://github.com/EBookDigital/FirstDayFund/commit/a911415d61c1d41070a8c7ea849c586f14c63f1e) passed the [Pages build](https://github.com/EBookDigital/FirstDayFund/actions/runs/50679096976). Published branch `gh-pages` at `fe70526` has the identical five-file tree `44febc94c82b4de2f76cf794f03d67b0b79d4815`. The site continues to serve `main` at `/(root)` with enforced HTTPS. No settings change is needed.
+
+- Signed-out requests to the repository, redirect and all five assets returned 200. Each asset matched the working tree byte for byte. The modules returned `text/javascript`, the model `application/json`. The two frozen SHA-256 values below still match.
+- Current bytes are 23,228 HTML, 17,186 CSS, 13,450 interface JS, 7,643 inference JS and 4,257 JSON. **65,764 bytes** or **66,070** with the 306-byte redirect. The README image adds no runtime request.
+- Node 24.22.3 passed 18/18 tests. CPython 3.12.14 reproduced seven scenarios, all baseline errors and 15 hypothetical donor cases. See the [optimization audit](STAGE6_OPTIMIZATION_REPORT.md) for changes.
+- Public Chromium 156 passed 320, 390, 768 and 1366 px across the optimization releases. The final 53-byte CSS reduction restored expanded controls to at least 44 px. Final public reruns covered the full 390 and 1366 journeys, including failure injection at 390. Firefox 153 at 768 and WebKit 26.5 at 390 passed the updated cost, receipt, reset and evidence interactions. All are headless emulations. No physical devices or screen readers were used.
+- axe-core 4.14.1 found zero violations in ten states at each of 320 and 1366 px. Checked initial, evidence, expanded workflow, cost scenarios, invalid forecast, budget, outcomes, gift error, preview and receipt. The method trigger showed a 3 px focus outline and regained focus on Escape. No horizontal overflow at 683 px with 200% CSS zoom. This is not WCAG certification.
+- Five fresh Playwright Chromium contexts per revision at 1366 × 850, reduced motion, unthrottled cloud network. Root navigation to visible application with the expected $1,270 balance took 1,409 / 715 / 674 / 727 / 767 ms before and 1,097 / 1,348 / 765 / 661 / 770 ms after. Medians rose from **727 to 770 ms**. No speed gain established. Six same-origin GETs per load and zero external requests, console or uncaught errors on the final runs. One earlier timing attempt during the intermediate rollout logged a console error without retaining its message. It did not recur in subsequent timings or normal journeys.
+
+## Archived initial release · 262d43a
+
+The historical counts, payloads, timings and build identifiers below describe the pre-optimization checkpoint.
 
 | Release evidence | Status |
 |---|---|

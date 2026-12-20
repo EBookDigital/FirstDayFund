@@ -1,20 +1,24 @@
 # First Day Fund
 
-An animal shelter has to budget for the first day of care before it knows how many strays will arrive. First Day Fund forecasts one week of cat and dog admissions and turns the unfunded care estimate into a capped appeal. An authorized shelter would be the intended beneficiary.
+**[Open the live demo](https://ebookdigital.github.io/FirstDayFund/)** · [Evidence and limitations](MODEL_REPORT.md) · [Public verification](TEST_DEPLOYMENT_REPORT.md)
 
-[Open the live demo](https://ebookdigital.github.io/FirstDayFund/) · [Public source](https://github.com/EBookDigital/FirstDayFund) · [Verification report](TEST_DEPLOYMENT_REPORT.md)
+A shelter needs to budget before next week's strays arrive. First Day Fund forecasts cat and dog admissions, prices first-day care and caps one appeal at the remaining shortfall.
 
-**Historical simulation only.** The demo collects no personal or payment information and has raised **$0**. There is no live shelter feed, partner or payment processor.
+**Historical simulation · $0 raised.** No real payments, donor details, live shelter feed or confirmed partnership.
 
-## Try it locally
+On 55 paired test weeks, simulated funding-gap error averaged **$682.11** in absolute terms, **12.81% lower** than a four-week average and **12.36% lower** than a seasonal baseline. Both species models lost to the four-week average on count error.
 
-Serve the five files from the project root with Python 3. No install or frontend build is needed.
+**65,764 bytes** across five app files · No paid APIs or runtime libraries · Estimated **$0 per 1,000 monthly users** under current [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
 
-```sh
-python3 -m http.server 3000 --bind 127.0.0.1 --directory app
-```
+Run `python3 -m http.server 3000 --bind 127.0.0.1 --directory app` from the project root. Open [localhost](http://127.0.0.1:3000/). No build step is required.
 
-Open [localhost](http://127.0.0.1:3000/). Choose a replay, inspect the ranges and reveal the recorded arrivals. Try changing last week's cat intake or a cost. Edits clear gifts and disable the historical comparison until reset. Preview a gift and confirm it once to see a simulated receipt. Each browser session has its own cap. Refreshing resets the demonstration.
+[![Actual public replay for 5 February 2024 showing 53 cats, 66 dogs and a simulated $1,270 gap](.github/first-day-fund.png)](https://ebookdigital.github.io/FirstDayFund/)
+
+## Try the full decision
+
+In the first replay, change last week's cat count from 57 to 66. The new forecast is 56 cats and the gap is $1,288. Preview a $30 gift. The example shows $27.30 for care after fictional fees. Confirm once and the gross balance falls to $1,258. Reset to reveal the original counts and the $640 under-ask.
+
+**What if arrivals differ?** prices the displayed low and high counts together. These are illustrative scenarios with no joint coverage guarantee. Editing inputs clears gifts. The cap applies only to the current browser session.
 
 The default appeal prices each forecast cat at $30 and dog at $40 after rounding to whole animals. It subtracts 80% of the four-week baseline's estimated cost and any confirmed simulated gifts. The remaining gap cannot fall below zero. Costs and commitments are fictional. All inference and integer-cent arithmetic run locally.
 
@@ -28,6 +32,21 @@ Separate standardized Poisson regressions use last week's count, the previous fo
 | Interval coverage | 40/55 | 45/55 |
 
 The four-week mean beat both models on admission MAE. With the default assumptions, the pooled weekly funding-gap MAE was **$682.11**, compared with **$782.29** for the four-week mean and **$778.33** for the 52-week lag. The models under-asked in 29 of 55 weeks. Opposing species biases may offset. Reporting gaps, changing conditions and dependence between weeks limit coverage. Transfer from Austin to Malaysia, local costs, donor comprehension and conversion remain untested.
+
+## Find the evidence
+
+| Question | Files |
+|---|---|
+| Where did the observations come from? | [Provenance, missing days and splits](DATA_REPORT.md) · [Preparation](src/prepare_data.py) |
+| What was frozen? | [Training and selection](src/train_model.py) · [Parameters](artifacts/model.json) · [Test results and limitations](MODEL_REPORT.md) |
+| How does a forecast become an appeal? | [App](app/) · [Browser calculations](app/inference.mjs) · [Regression tests](tests/app.test.mjs) |
+| What would reach care? | [Seven financial scenarios](ECONOMICS_REPORT.md) · [Offline calculations](src/evaluate_economics.py) |
+| What was verified? | [Deployment](TEST_DEPLOYMENT_REPORT.md) · [Optimization audit](STAGE6_OPTIMIZATION_REPORT.md) · [Volunteer and shelter protocol](USER_VALIDATION.md) |
+| What can I reuse? | [Code license](LICENSE) · [Documentation and data rights](#data-and-licenses) |
+
+## Shelter review before real use
+
+Enter completed weeks, inspect uncertainty, then replace example prices and commitments with validated local figures. An authorized shelter would have to approve each target, provide its own compliant checkout, enforce a shared cap, reconcile receipts and fees, resolve surplus and compare the estimate with admissions. Human and shelter testing are pending. A fully pledged gross target may still leave care underfunded.
 
 ## Verify and reproduce
 
@@ -55,9 +74,7 @@ See [data and exclusions](DATA_REPORT.md), [model selection and inference](MODEL
 
 ## GitHub Pages deployment
 
-The public HTTPS URL above was tested without login. GitHub Pages currently publishes `main` from `/(root)`. The small root `index.html` opens `./app/` automatically. The Pages configuration excludes data, analysis, tests and project documents. All five application files are unchanged. No build or server process is required by the app.
-
-The [gh-pages branch](https://github.com/EBookDigital/FirstDayFund/tree/gh-pages) already contains just those five files at its root. To serve them directly, the owner can open [Settings → Pages](https://github.com/EBookDigital/FirstDayFund/settings/pages) and select **Deploy from a branch → gh-pages → /(root) → Save**. Keep **Enforce HTTPS** enabled. Share the project root link above, which stays the same after switching. Verify the five responses, model hash and simulated checkout again before removing the temporary root redirect and `_config.yml` from main.
+Publish the five files in `app/` together. The current project serves `main` at `/(root)` with provider HTTPS and an existing 306-byte redirect to the app. The Jekyll configuration excludes reports, data and analysis files. Keep the [five-file branch](https://github.com/EBookDigital/FirstDayFund/tree/gh-pages) synchronized. No Pages setting change is needed.
 
 To check the branch against the tested app in a new clone, run the following from the repository root.
 

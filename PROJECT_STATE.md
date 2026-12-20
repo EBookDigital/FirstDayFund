@@ -1,7 +1,7 @@
 # Project state
 
 **Current stage** — 6 of 8, competitive optimization · 20 December 2026 UTC  
-**Stage status** — PARTIAL
+**Stage status** — COMPLETE
 
 ## Completed and confirmed
 
@@ -14,11 +14,11 @@ One weekly appeal for first-day stray cat and dog care. Browser forecasts drive 
 
 ## Verified inputs
 
-The two original CSVs in `data/raw/` and [src/prepare_data.py](src/prepare_data.py) reproduced [weekly_forecasting.csv](data/processed/weekly_forecasting.csv) offline with the exact [DATA_REPORT.md](DATA_REPORT.md) checksum. Preserve all 1,012 rows, date-aligned features and Sunday splits. Each species has 364 train, 45 validation, 42 calibration and 55 test weeks. Eleven unknown days and dependent windows were excluded.
+Offline preparation from the two original snapshots reproduced the [DATA_REPORT.md](DATA_REPORT.md) checksum. Preserve all 1,012 rows, date-aligned features and Sunday splits. Each species has 364 train, 45 validation, 42 calibration and 55 test weeks. Eleven unknown days and dependent windows were excluded.
 
 ## Stage 3 results
 
-- All six training-only fits converged. Freeze by 2022 MAE. Cat Poisson α=0.01 scored 17.929 and Dog Poisson α=1.0 scored 13.147. Both beat B1 (four-week mean) and B2 (52-week lag). No later refitting.
+- All fits converged. 2022 MAE selected the models. Cat Poisson α=0.01 scored 17.929 and Dog Poisson α=1.0 scored 13.147. Both beat B1 (four-week mean) and B2 (52-week lag). No later refitting.
 - Test MAE was 24.304 for cats and 10.895 for dogs. B1 beat both. The 2023 calibration rank was 35/42. Test coverage reached 40/55 cats and 45/55 dogs. Dog surge performance is unknown. There were no qualifying weeks.
 - Illustrative pooled gap MAE was USD 682.11 versus B1 782.29 and B2 778.33. Opposing biases may offset. No evidence of donation conversion. Reproduction matched the JSON byte-for-byte. Inference agreed within 5.69e-14 and money matched exactly.
 
@@ -36,10 +36,12 @@ Serve the five [static files](app/) using `python3 -m http.server 3000 --bind 12
 
 ## Stage 6 optimization
 
-Recovered main `262d43a` and `gh-pages` `87563e4` with identical app trees. Only this file had tracked edits. Preserved unpublished notebook, Writeup, script and media drafts locally. No later-stage work authorized.
+Recovered main `262d43a` and `gh-pages` `87563e4` with identical app trees. Only state edits and local unpublished drafts existed. Drafts preserved.
 
-[GitHub](https://github.com/EBookDigital/FirstDayFund) and [public demo](https://ebookdigital.github.io/FirstDayFund/) use Pages on main at root. The redirect opens app/. Keep gh-pages synchronized. Release `13f6b09` added gift fee examples, cost scenarios, mobile appeal access, retry and historical error summaries.
+[GitHub](https://github.com/EBookDigital/FirstDayFund) and [public demo](https://ebookdigital.github.io/FirstDayFund/) use Pages on main at root. The redirect opens app/. Release `13f6b09` added the mobile gap, fees, retry and cost scenarios.
 
-Public release `3bf1e65` verified all five app assets, expanded evidence and shelter workflow. Passed 18 Node tests, seven scenarios, public Chromium journeys and Firefox and WebKit checks. Two 35 px expanded controls corrected locally and rechecked. Final timing and reports pending.
+[Optimization report](STAGE6_OPTIMIZATION_REPORT.md) and [deployment tests](TEST_DEPLOYMENT_REPORT.md) record the current findings. Release `3bf1e65` added comparison tables and shelter workflow. Public release `a911415` and `gh-pages` `fe70526` share the five-file tree `44febc9`. Verified HTTPS, same-origin assets and interactive forecasts, gifts, recovery and evidence in Chromium, Firefox and WebKit emulation. Physical devices, assistive technology and ten-second comprehension remain unverified.
 
-Human and shelter validation **PENDING**. No outreach. Use the [owner protocol](USER_VALIDATION.md).
+18/18 Node tests and seven economic scenarios passed. Both frozen hashes match. Five app assets total 65,764 bytes. Six requests including redirect total 66,070 bytes. Median of five public runs increased from 727 to 770 ms. No deployment action is required. Metadata and Actions permissions were unavailable.
+
+Human and shelter validation **PENDING**. Owner can invite 5–10 adults and one independent shelter representative using the [anonymous protocol](USER_VALIDATION.md). No outreach sent. Recheck any older draft figures and screenshots only when the next stage is authorized.

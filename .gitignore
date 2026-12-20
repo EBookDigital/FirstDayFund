@@ -10,6 +10,10 @@
 !/MODEL_REPORT.md
 !/ECONOMICS_REPORT.md
 !/TEST_DEPLOYMENT_REPORT.md
+!/STAGE6_OPTIMIZATION_REPORT.md
+!/.github/
+/.github/*
+!/.github/first-day-fund.png
 !/USER_VALIDATION.md
 !/app/
 /app/*
