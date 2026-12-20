@@ -2,7 +2,9 @@
 
 An animal shelter has to budget for the first day of care before it knows how many strays will arrive. First Day Fund forecasts one week of cat and dog admissions and turns the unfunded care estimate into a capped appeal. An authorized shelter would be the intended beneficiary.
 
-**Historical simulation only.** The demo collects no personal or payment information and has raised **$0**. There is no live shelter feed, partner or payment processor. Public repository and HTTPS demo verification are pending. See the [release report](TEST_DEPLOYMENT_REPORT.md).
+[Open the live demo](https://ebookdigital.github.io/FirstDayFund/) · [Public source](https://github.com/EBookDigital/FirstDayFund) · [Verification report](TEST_DEPLOYMENT_REPORT.md)
+
+**Historical simulation only.** The demo collects no personal or payment information and has raised **$0**. There is no live shelter feed, partner or payment processor.
 
 ## Try it locally
 
@@ -51,41 +53,20 @@ node --test tests/app.test.mjs
 
 See [data and exclusions](DATA_REPORT.md), [model selection and inference](MODEL_REPORT.md), [economic assumptions](ECONOMICS_REPORT.md) and the [anonymous validation protocol](USER_VALIDATION.md).
 
-## Owner publication
+## GitHub Pages deployment
 
-Use a workstation with the prepared Git history, GitHub CLI and authority to publish. From `main` with no remote, use browser authentication. Keep credentials and participant records outside the repository.
+The public HTTPS URL above was tested without login. GitHub Pages currently publishes `main` from `/(root)`. The small root `index.html` opens `./app/` automatically. The Pages configuration excludes data, analysis, tests and project documents. All five application files are unchanged. No build or server process is required by the app.
 
-```sh
-gh auth login --web --git-protocol https
-gh auth setup-git
-gh repo create first-day-fund --public --source=. --remote=origin
-git push -u origin main
-```
+The [gh-pages branch](https://github.com/EBookDigital/FirstDayFund/tree/gh-pages) already contains just those five files at its root. To serve them directly, the owner can open [Settings → Pages](https://github.com/EBookDigital/FirstDayFund/settings/pages) and select **Deploy from a branch → gh-pages → /(root) → Save**. Keep **Enforce HTTPS** enabled. Share the project root link above, which stays the same after switching. Verify the five responses, model hash and simulated checkout again before removing the temporary root redirect and `_config.yml` from main.
 
-If an empty public repository already exists, replace the creation command with `git remote add origin https://github.com/OWNER/first-day-fund.git` using the actual owner. Check the public source from a signed-out browser.
-
-### Preferred host · Cloudflare Workers Static Assets
-
-Use Workers **Free**. In Workers & Pages, set up the account's [workers.dev subdomain](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/) and check the service name is unused. Decline paid changes. Use Node 24, authorize Wrangler in the browser and verify the selected account. Run from a clean project root with only the five tracked files in `app/`.
+To check the branch against the tested app in a new clone, run the following from the repository root.
 
 ```sh
-export WRANGLER_SEND_METRICS=false
-npx --yes wrangler@4.176.0 login
-npx --yes wrangler@4.176.0 whoami
-npx --yes wrangler@4.176.0 deploy --name first-day-fund --compatibility-date 2026-12-20 --assets ./app
+git fetch origin main gh-pages
+git diff --exit-code origin/main:app origin/gh-pages^{tree}
 ```
 
-This [assets-only deployment](https://developers.cloudflare.com/workers/wrangler/commands/workers/#deploy) needs no Worker script, build, configuration file, database, tracking or custom domain. Use the provider HTTPS address. Check [billing and limits](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/) before publishing.
-
-### Fallback · GitHub Pages
-
-If Cloudflare is unavailable, use this free, noncommercial simulation on a public repository under [Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). Never process payments there. In the prepared local repository, confirm the branch contains only the five matching assets.
-
-```sh
-git diff --exit-code main:app gh-pages^{tree} && git push origin gh-pages
-```
-
-In **Settings → Pages → Deploy from a branch**, choose **gh-pages** and **/(root)**, save and enforce HTTPS when available. Use the published project address including its trailing slash. For either host, complete the [public verification checklist](TEST_DEPLOYMENT_REPORT.md#public-verification-checklist) before adding the verified link here.
+Keep this [free public demo](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) noncommercial and simulation-only. Never send payment or participant data to Pages.
 
 ## Data and licenses
 

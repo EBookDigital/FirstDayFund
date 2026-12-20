@@ -1,14 +1,13 @@
 # First Day Fund · Stage 6 verification
 
-**20 December 2026 UTC · AWAITING USER ACTION.** Local checks passed. Publication and independent HTTPS checks are outstanding.
+**20 December 2026 UTC · COMPLETE.** The public source, HTTPS demo, asset integrity and simulated checkout passed. Direct branch selection remains an owner setting.
 
 | Release evidence | Status |
 |---|---|
-| Public GitHub URL | Unverified. No project remote or matching accessible repository. GitHub denied repository creation to the integration. |
-| Public demo URL | Unverified. Wrangler has no authenticated Cloudflare account. Pages requires a published repository. |
-| Deployed version | None verified. No public functionality or remote MIME checks claimed. |
-| Local source commit containing tested assets | `4db2a4ff82134073fa23b7e4bbe665e3a94d2245` |
-| Local Pages fallback commit | `87563e4d1f6d39057eaaba69ccb4d6ff97e421bb` |
+| Public GitHub URL | [EBookDigital/FirstDayFund](https://github.com/EBookDigital/FirstDayFund) · signed-out HTTP 200 |
+| Public demo URL | [First Day Fund](https://ebookdigital.github.io/FirstDayFund/) · HTTPS enforced, opens the app under `./app/` |
+| Verified Pages release | [d7141b5](https://github.com/EBookDigital/FirstDayFund/commit/d7141b505e87462f2ce2f9c2fd87eaece32bf6f6) · [successful build and deployment](https://github.com/EBookDigital/FirstDayFund/actions/runs/50649604840) from `main` at `/(root)` |
+| Published five-file branch | [gh-pages](https://github.com/EBookDigital/FirstDayFund/tree/gh-pages) · `87563e4d1f6d39057eaaba69ccb4d6ff97e421bb` |
 | Identical Git tree for `main:app` and `gh-pages` | `8892c10ead046fb376f3957be9c82d93c0572f7d` |
 | Adult volunteers / shelter | Both **PENDING**. No participant sessions, contacts, feedback or payments. [Owner protocol](USER_VALIDATION.md). |
 
@@ -39,7 +38,7 @@ Playwright 1.62.1 ran headless Linux browsers over loopback HTTP. These were emu
 
 ### Release branch recheck · 20 December 2026 UTC
 
-Served the five blobs directly from local `gh-pages` under `/first-day-fund/` on loopback and verified their bytes against `app/`. The six browser/width combinations above passed again. WebKit used its WPE executable with the cached Linux libraries. Mobile widths used Asia/Kuala_Lumpur and larger widths used America/Chicago. All three original gaps matched ($1,270, $1,960, $866). For a new 13 March 2028 week based on the first replay, changing last week's cats to 66 and dogs two weeks back to 81 produced $1,334 in both zones. Setting cat cost to $33.05 and commitments to $123.45 produced $4,652.60. All six rejected one cent over the cap, counted $12.34 only once on a duplicate attempt, then closed at exactly $0. Initial load and reload each used five requests. No external calls or console errors occurred. This verifies local path handling. Public serving and TLS remain pending.
+Served the five blobs directly from local `gh-pages` under `/first-day-fund/` on loopback and verified their bytes against `app/`. The six browser/width combinations above passed again. WebKit used its WPE executable with the cached Linux libraries. Mobile widths used Asia/Kuala_Lumpur and larger widths used America/Chicago. All three original gaps matched ($1,270, $1,960, $866). For a new 13 March 2028 week based on the first replay, changing last week's cats to 66 and dogs two weeks back to 81 produced $1,334 in both zones. Setting cat cost to $33.05 and commitments to $123.45 produced $4,652.60. All six rejected one cent over the cap, counted $12.34 only once on a duplicate attempt, then closed at exactly $0. Initial load and reload each used five requests. No external calls or console errors occurred. This verifies local path handling. Public results follow below.
 
 ## Accessibility
 
@@ -59,21 +58,27 @@ Manual contrast checks for the meter's white and light text on forest green were
 | inference.mjs | 6,772 | text/javascript |
 | model.json | 4,257 | application/json |
 
-All five returned HTTP 200 and matched disk. **59,243 bytes** uncompressed after the 40-byte accessibility fix. Five initial requests, zero external runtime requests, paid APIs or third-party runtime dependencies. Source links require deliberate navigation. Five fresh Chromium contexts at 1366 × 850, reduced motion, unthrottled local HTTP, yielded median load-event end 188.9 ms, first contentful paint 216 ms and populated visible forecast 230.2 ms from navigation start. Public network performance is unknown.
+All five returned HTTP 200 and matched disk. **59,243 bytes** uncompressed after the 40-byte accessibility fix. Five initial requests, zero external runtime requests, paid APIs or third-party runtime dependencies. Source links require deliberate navigation. Five fresh Chromium contexts at 1366 × 850, reduced motion, unthrottled local HTTP, yielded median load-event end 188.9 ms, first contentful paint 216 ms and populated visible forecast 230.2 ms from navigation start. See the separate public timing below.
 
 ## Publication review
 
 There was no prior local Git history. The release allowlist excludes account material, caches, restricted data and participant records. Reviewed text files, file types, credential/contact patterns and Git trees. Both raw CSVs contain daily counts only. Weekly features derive from [City of Austin Public Domain data](https://data.austintexas.gov/api/views/wter-evkm.json). No private records or restricted datasets were identified. Only the five application files belong on the demo host.
 
-Checked official documentation on 20 December 2026 UTC. [Workers Free static asset requests](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/) incur no asset request charge. [Free limits](https://developers.cloudflare.com/workers/platform/limits/#static-assets) include 20,000 files per version and 25 MiB per file. [Wrangler deploy](https://developers.cloudflare.com/workers/wrangler/commands/workers/#deploy) 4.176.0 read five assets with no bindings in a dry run. Use a [workers.dev address](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/) for the demo.
+## Public release and owner setting
 
-[GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) is a fallback for this public, noncommercial simulation. [Limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) include 1 GB site size and soft limits of 100 GB/month and 10 builds/hour. Keep real transactions off Pages. Providers may retain access logs. The conditional demo technology estimate remains $0 per 1,000 active users on either free option. Uncached asset payloads at 1, 5 or 10 loads each would total 59.243, 296.215 or 592.430 decimal MB, excluding headers. No production traffic or costs were measured.
+The owner's README-only commit `6d099a7` and prepared history `a273b08` were merged at `979b102`. Both remain ancestors of main. The push was fast-forward. Downloaded both release archives anonymously and compared each file byte for byte against disk. The test CSV, canonical model, five app files, tests, licenses and earlier analysis reports are unchanged.
 
-## Public verification checklist
+GitHub returned HTTP 403 when the integration attempted to change the Pages source. The active `main` root uses a 306-byte HTML redirect with a fallback link and Jekyll exclusions in `_config.yml`. The requested URL now opens the real application. Eight sampled non-site paths, including both a raw and processed dataset, training code, tests, the canonical artifact and report, returned 404 on Pages. Source remains available in GitHub.
 
-On the latest access check the GitHub integration returned `Resource not accessible by integration` for repository creation. No matching repository was visible. The owner can [create an empty public repository](https://github.com/new?name=first-day-fund&visibility=public), grant the GitHub connection access and share the repository URL. Leave README, ignore rules and license initialization unchecked because the local history includes them.
+For direct five-file serving, the owner can open [Settings → Pages](https://github.com/EBookDigital/FirstDayFund/settings/pages), choose **Deploy from a branch → gh-pages → /(root) → Save** and leave **Enforce HTTPS** enabled. Verify the project root again after the switch. The root URL stays unchanged. Retire the two temporary main-branch deployment files only after verification.
 
-1. Follow [owner publication steps](README.md#owner-publication). Use an empty public GitHub repository, authorize access and publish the reviewed source. Open the repository and download its files signed out. Record the public URL and source SHA.
-2. Deploy only `app/` through Workers Free or select the [Pages branch root](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). Record the provider version or published commit.
-3. From a clean, signed-out session verify provider HTTPS and all five 200 responses, JavaScript module MIME types, JSON digest and asset bytes against the table. Confirm absence of login, tracking, payment requests and unexpected errors.
-4. Repeat a replay, fresh input change, capped gift preview, confirmation, receipt, reset and reveal on the public desktop and mobile layouts. Confirm no money moves. Record evidence and add verified links to README, this report and project state before closing Stage 6.
+## Live HTTPS results
+
+- Anonymous HTTPS GETs verified the root and all five application resources. Each returned 200. All five bodies matched the table and local bytes, including both JavaScript modules as `text/javascript` and the frozen model digest. No login, third-party runtime traffic, checkout requests or uncaught application errors appeared.
+- Fresh Playwright sessions opened the supplied root URL in Chromium at 390 and 1366 px, WebKit at 320 px and Firefox at 768 px. Firefox initially lacked the environment's proxy issuer. A disposable profile imported system-trusted certificates for the successful check. TLS verification stayed enabled. All four journeys passed with no horizontal overflow or console errors.
+- Confirmed all three replays, outcome reveal and restrictions, invalid entries and recovery, automatic and manual budgets, fresh 2028 inputs and the $4,652.60 gap above. A one-cent excess failed. A $12.34 simulated gift produced one receipt despite a repeated confirmation attempt. The next gift closed the appeal at zero. Edits cleared gifts and pending amounts. Reload returned $1,270. No real money could move through this interface.
+- Six initial requests include the redirect. From the root, three fresh Chromium contexts at 1366 × 850 with reduced motion reached the visible forecast and $1,270 gap in 997, 786 and 1,142 ms (median **997 ms**). This is Playwright wall time through the cloud test network, including navigation and polling. It cannot predict individual user latency.
+
+## Hosting economics
+
+[GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) serves this public noncommercial simulation. The [published limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) include 1 GB site size and soft limits of 100 GB/month and 10 builds/hour. Provider access logs may exist. Conditional technology cost remains **$0 per 1,000 monthly active users** with the provider subdomain and browser inference. The current root journey transfers 59,549 uncompressed bytes before headers. At 1, 5 or 10 uncached visits each, the estimated totals are 59.549, 297.745 and 595.490 decimal MB. This updates the Stage 5 hosting assumption. No production revenue or monthly usage was measured.

@@ -1,7 +1,7 @@
 # Project state
 
 **Current stage** — 6 of 8, testing and public deployment · 20 December 2026 UTC  
-**Stage status** — AWAITING USER ACTION
+**Stage status** — COMPLETE
 
 ## Completed and confirmed
 
@@ -32,15 +32,17 @@ Serve the five [static files](app/) using `python3 -m http.server 3000 --bind 12
 
 - `python3 -B src/evaluate_economics.py` reproduced the original MAEs, 21 method/scenario combinations and 15 [donation projections](ECONOMICS_REPORT.md).
 - ML had lower pooled MAE in all seven retrospective cases. Gains over B1 ranged from 6.52% to 12.81%, over B2 from 4.02% to 18.44%. Original ML under-asked 29/55 weeks.
-- Static demo estimate $0 per 1,000 monthly active users under current Cloudflare terms. At 1% giving $10 each, hypothetical $100 gross leaves $89 after assumed fees and administration. Demo raised $0. No partnership or demand validation.
+- Static demo estimate $0 per 1,000 monthly active users on GitHub Pages. At 1% giving $10 each, hypothetical $100 gross leaves $89 after assumed fees and administration. Demo raised $0. No partnership or demand validation.
 
 ## Stage 6 checkpoint
 
 - [Verification report](TEST_DEPLOYMENT_REPORT.md) records both unchanged hashes and all seven scenarios. Fixed the method button name and explicit live announcements in `app/index.html`. `node --test tests/app.test.mjs` passed 13 original plus two new tests. Four fixtures matched within 5.69e-14 with exact cents.
-- Six local Chromium, Firefox and WebKit journeys passed across 320–1366 px. Five requests, 59,243 bytes, no external calls. No physical devices or screen reader sessions. Wrangler dry run passed. Git allowlist and LICENSE prepared. Local `gh-pages` commit `87563e4` matches `main:app`. All six passed again at the project subpath across Kuala Lumpur and Chicago time zones.
+- Six local and four public journeys passed in Chromium, Firefox and WebKit at 320–1366 px. Five app files total 59,243 bytes. Verified the 306-byte root redirect, HTTPS, MIME types, identical asset bytes, fresh forecasts and simulated receipts. No physical devices or screen reader tests.
 
-## Remaining Stage 6 actions
+## Public release
 
-Rechecked GitHub. Creation denied, no matching repository. Wrangler unauthenticated. Owner must authorize an empty public repository and Cloudflare Free or use Pages per [README](README.md#owner-publication). Verify public source, HTTPS, assets, hashes, mobile and desktop journeys anonymously. Record links and version before closing Stage 6. No public URLs verified.
+[Repository](https://github.com/EBookDigital/FirstDayFund) and [live demo](https://ebookdigital.github.io/FirstDayFund/) verified without login. Merged owner history `6d099a7` with `a273b08` without force. Tested Pages release `d7141b5` uses `main` root with Jekyll exclusions and redirect to `app/`. Published `gh-pages` commit `87563e4` matches `main:app`.
 
-Human and shelter validation **PENDING**. Owner can invite 5–10 consenting adults and independently decide on [shelter outreach](USER_VALIDATION.md). No outreach sent. Stage 7 has not started.
+Pages settings API denied writes (403). Owner can select [Pages](https://github.com/EBookDigital/FirstDayFund/settings/pages) → Deploy from a branch → gh-pages → /(root) → Save. Keep HTTPS. Recheck after switching.
+
+Human and shelter validation **PENDING**. Invite 5–10 consenting adults. Owner decides on [shelter outreach](USER_VALIDATION.md). None sent. Stage 7 has not started.
