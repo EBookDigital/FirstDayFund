@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f8f3">
+  <title>First Day Fund · Weekly shelter care</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="M4 16 16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8.5A5.5 5.5 0 0 1 12 5a5.5 5.5 0 0 1 10 3.5C22 14 15 18 12 21Z"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M1.5 12q10.5-15 21 0-10.5 15-21 0z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 2 8M4 4v6h6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8.5 12l2.5 2.5 5-5"/></symbol>
+    <symbol id="cat" viewBox="0 0 24 24"><path d="M4 11 3 3l6 4q3-1 6 0l6-4-1 8c5 13-21 13-16 0Z"/><path d="M8 12v.5m8-.5v.5m-5 3 1 .5 1-.5"/></symbol>
+    <symbol id="dog" viewBox="0 0 24 24"><path d="M6 9v6c0 7 12 7 12 0V9m0 5c8 4 4-12-2-10l-2 1h-4L8 4C2 2-2 18 6 14M9 11v.5m6-.5v.5M11 15h2l-1 1Z"/></symbol>
+  </svg>
+  <header class="masthead">
+    <div class="wrap line">
+      <div class="brand">
+        <svg viewBox="0 0 44 42" width="41" height="40" fill="currentColor" aria-hidden="true">
+          <ellipse cx="6" cy="16" rx="4.6" ry="6.5" transform="rotate(-29 6 16)"/>
+          <ellipse cx="16" cy="8" rx="4.7" ry="6.8" transform="rotate(-12 16 8)"/>
+          <ellipse cx="28" cy="8" rx="4.7" ry="6.8" transform="rotate(12 28 8)"/>
+          <ellipse cx="38" cy="16" rx="4.6" ry="6.5" transform="rotate(29 38 16)"/>
+          <path d="M22 16C14 16 13 22 8 27S6 41 14 39q8-3 16 0c8 2 11-7 6-12S30 16 22 16Z"/>
+          <path fill="#f9f8f3" d="M22 34c-14-9-4-15 0-9 4-6 14 0 0 9"/>
+        </svg>
+        First Day Fund
+      </div>
+      <div class="nav">
+        <button class="text-btn" data-open="method" aria-label="Method &amp; results"><svg class="icon"><use href="#book"/></svg><span>Method &amp; results</span></button>
+        <span class="badge"><span></span>Simulation mode</span>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="loading" role="status">Loading the local forecast model…</div>
+    <noscript>This simulation needs JavaScript to calculate the forecast.</noscript>
+    <div id="application" hidden>
+      <div class="intro line">
+        <div>
+          <h1>Fund their first day</h1>
+          <p>Our AI forecasts stray arrivals to estimate first-day care costs at one Austin shelter.</p>
+        </div>
+        <div class="week">
+          <label for="week" id="week-label">Historical week</label>
+          <div class="picker">
+            <svg class="icon"><use href="#calendar"/></svg>
+            <select id="week"></select>
+            <svg class="icon"><use href="#chevron"/></svg>
+          </div>
+        </div>
+      </div>
+      <div id="notice" class="notice line" hidden>
+        <span id="notice-text"></span>
+        <button class="text-btn reset"><svg class="icon"><use href="#reset"/></svg>Reset to original</button>
+      </div>
+      <div id="status" class="sr" role="status" aria-atomic="true"></div>
+      <div class="layout">
+        <div class="planning">
+          <section aria-labelledby="forecast-title">
+            <div class="line section-heading">
+              <h2 id="forecast-title">Expected arrivals</h2>
+              <button class="text-btn" data-open="forecast-editor"><svg class="icon"><use href="#sliders"/></svg>Edit inputs</button>
+            </div>
+            <div class="pair">
+              <article class="animal cat">
+                <div class="portrait">
+                  <h3>Cats</h3>
+                  <strong id="Cat-number"></strong>
+                  <span class="range">80% range <b id="Cat-range"></b></span>
+                  <svg class="pet" viewBox="0 0 190 185" aria-hidden="true">
+                    <g stroke="#c47133" stroke-width="3.5" stroke-linecap="round">
+                      <path d="m18 42-9-5m21-9-4-11m21 7 2-6"/>
+                    </g>
+                    <path fill="#d97736" d="M70 190q1-75 42-80c39-12 65 32 78 80"/>
+                    <path fill="#f29e51" d="M52 193c-2-37 22-86 48-82 36 2 59 25 63 82"/>
+                    <path fill="#fff2d7" d="M68 191q-5-23 3-36l-8 4 15-37 48 9q6 23-8 43l-1-10-11 27"/>
+                    <path fill="#be602e" d="m143 149 23-6 6 8q-16 5-29-2m7 14 26-3 5 10q-15 3-31-7"/>
+                    <path d="M64 135q35 15 75-5l-2 14q-42 19-75 2z" fill="#286553"/>
+                    <circle cx="88" cy="156" r="9.5" fill="#ffcb62" stroke="#ad6925" stroke-width="2"/>
+                    <path d="M88 152v8m-4-4h8" stroke="#ab641b" stroke-width="2"/>
+                    <g transform="rotate(-7 100 88)">
+                      <path d="M42 69Q36 41 45 13c2-7 6-7 12-2l33 32q13-2 28 3l37-30c6-5 10-3 11 5l-1 60c6 15 5 28 10 35l-11-3 5 11-12-2c-21 37-96 32-118-3l-10 1 6-9-11-1q10-13 10-24z" fill="#f2a151"/>
+                      <path fill="#ba5f30" d="M44 65q-1-37 7-47l29 29q-24 3-36 18m83-16 32-26q5 16-2 47-15-16-30-21"/>
+                      <path fill="#f5ad8b" d="m48 60 3-34 22 23-13 1 3 3-10 1 2 3m79-8 22-19-2 30-6-6-2 3-5-8-1 4"/>
+                      <path d="M77 44q4 19 12 23l-1-25m8 0q-2 15 4 22l8-21m6 2-5 22q10-5 15-20M36 79l24 7q-14 3-26 1m0 6 21 5-25 4m134-21-27 7q10 3 30 1m0 7-25 5 28 5" fill="#c6672d"/>
+                      <path fill="#fff2d7" d="M43 110q18-14 32-9c11 2 13-21 21-22 7-1 11 24 24 22q23-1 31 14c-7 23-31 32-53 32-28-1-49-14-55-37"/>
+                      <g fill="#25392e">
+                        <ellipse cx="68" cy="87" rx="6.3" ry="8.1"/><ellipse cx="125" cy="87" rx="6.3" ry="8.1"/>
+                      </g>
+                      <g fill="white"><circle cx="66" cy="84" r="2"/><circle cx="123" cy="84" r="2"/></g>
+                      <path d="M58 71q5-5 12-3m51 0q8-2 13 4" fill="none" stroke="#794523" stroke-width="3.2" stroke-linecap="round"/>
+                      <path d="M90 103q-3-5 6-5t6 5l-6 5z" fill="#a85542"/>
+                      <g fill="none" stroke-linecap="round">
+                        <path d="M96 107v4q-6 10-14 2m14-2q6 10 14 2" stroke="#483326" stroke-width="2.6"/>
+                        <path d="m62 109-41-5m39 12-39 8m44-1-29 14m92-27 48-7m-46 14 49 6m-54 1 32 13" stroke="#6a492e" stroke-width="1.8"/>
+                      </g>
+                    </g>
+                  </svg>
+                </div>
+                <div class="history">Last 4 weeks <span id="Cat-history"></span></div>
+              </article>
+              <article class="animal dog">
+                <div class="portrait">
+                  <h3>Dogs</h3>
+                  <strong id="Dog-number"></strong>
+                  <span class="range">80% range <b id="Dog-range"></b></span>
+                  <svg class="pet" viewBox="0 0 190 185" aria-hidden="true">
+                    <path stroke="#50816b" stroke-width="3.5" stroke-linecap="round" d="m26 49-10-2m18-12-7-10m24 1v-9"/>
+                    <path fill="#c78550" d="M50 191q7-77 53-79c49-7 76 37 86 79"/>
+                    <path fill="#fff5df" d="M61 191q-1-47 25-67l46 8q12 20 42 52l-19-6 6 13"/>
+                    <path fill="#387466" d="M60 130q44 20 93-2l-3 17q-41 20-87 2z"/>
+                    <circle cx="96" cy="159" r="10" stroke="#946335" fill="#eab854" stroke-width="2"/>
+                    <path d="M96 154v10m-5-5h10" stroke-width="2" stroke="#ae7024"/>
+                    <g transform="rotate(8 97 86)">
+                      <path d="M72 33Q45 17 24 61C8 90 11 117 30 119c33 5 39-56 42-86" fill="#6a402f"/>
+                      <path d="M49 82q-1-62 53-62c48 0 61 21 62 66l2 29-7-4c-8 24-39 36-62 35-43-2-69-31-48-64" fill="#f7e8ca"/>
+                      <path d="M49 90c-3-40 10-68 48-70C73 41 97 73 69 92q-17 12-20-2m58-70q64 1 55 69c-18 8-41 11-46-17-3-22 4-31-9-52" fill="#ce8b54"/>
+                      <path d="M63 40C39 60 50 94 29 105c-11 6-14-9-13-18C16 50 52 19 63 40m70-3c28-32 60 39 51 65-4 16-20 18-30 5-14-16-13-57-21-70" fill="#814d36"/>
+                      <path d="M135 37q7 0 13 20m-85-17q-5-2-11 18" fill="none" stroke="#5c372b" stroke-width="3" stroke-linecap="round"/>
+                      <g fill="#1d302a"><ellipse cx="70" cy="77" rx="6.5" ry="8"/><ellipse cx="124" cy="77" rx="6.5" ry="8"/></g>
+                      <g fill="#fff"><circle cx="68" cy="74" r="2.2"/><circle cx="122" cy="74" r="2.2"/></g>
+                      <path d="M63 61q5-6 11-5m42 0q7-1 12 4" fill="none" stroke="#6a402f" stroke-width="3.6" stroke-linecap="round"/>
+                      <path fill="#fff7df" d="M46 106q7-18 26-16 20-16 43-3c28 2 29 33 15 44-22 18-65 15-80-4q-7-8-4-21"/>
+                      <path d="M70 111q25 10 48-1c-11 31-32 31-48 1" fill="#512d27"/>
+                      <path d="M82 121q12-3 23 0c5 28-26 29-23 0" fill="#ed897a"/>
+                      <path d="M94 121v9" stroke="#bf6057" stroke-width="2.5" stroke-linecap="round"/>
+                      <path fill="#263831" d="M81 95c-6-13 31-13 26 0q-4 10-13 10-9-1-13-10"/>
+                      <path d="M86 91q4-2 9-1" stroke="#758178" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                      <path d="M94 103v6q-10 13-24 1m24-1q10 12 24 0" stroke="#28362c" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+                      <path d="M69 100h.1m6 4h.1m-12 1h.1m49-5h.1m6 3h.1m5-6h.1" stroke="#90664e" stroke-width="2.5" stroke-linecap="round"/>
+                    </g>
+                  </svg>
+                </div>
+                <div class="history">Last 4 weeks <span id="Dog-history"></span></div>
+              </article>
+            </div>
+            <p class="explain"><svg class="icon"><use href="#info"/></svg>Each range aims to cover 80% of weeks. Actual arrivals can fall outside it.</p>
+          </section>
+          <section class="surface budget" aria-labelledby="budget-title">
+            <div class="line section-heading">
+              <h2 id="budget-title">Care budget</h2>
+              <button class="text-btn" data-open="budget-editor"><svg class="icon"><use href="#pen"/></svg>Edit budget</button>
+            </div>
+            <dl>
+              <div><dt><svg class="icon"><use href="#cat"/></svg>Cat care <span id="Cat-rate"></span></dt><dd id="Cat-cost"></dd></div>
+              <div><dt><svg class="icon"><use href="#dog"/></svg>Dog care <span id="Dog-rate"></span></dt><dd id="Dog-cost"></dd></div>
+              <div class="total"><dt>Estimated care cost</dt><dd id="total"></dd></div>
+              <div><dt>Existing commitments <span class="tag" id="mode"></span></dt><dd id="committed"></dd></div>
+              <div><dt>Simulated gifts</dt><dd id="gifts"></dd></div>
+            </dl>
+          </section>
+        </div>
+        <aside aria-label="Weekly fundraising simulation">
+          <section class="appeal surface">
+            <div class="summary">
+              <div>
+                <h2 id="need-label">Still needed</h2>
+                <strong id="gap"></strong>
+                <p id="covered"></p>
+              </div>
+              <div class="meter" id="meter" role="progressbar" aria-label="Simulated funding progress" aria-valuemin="0" aria-valuemax="100">
+                <svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="49"/><circle id="arc" cx="55" cy="55" r="49" pathLength="100"/></svg>
+                <b id="percent"></b><span>covered</span>
+              </div>
+            </div>
+            <div class="giving">
+              <div id="gift-entry">
+                <div class="line"><h2>Simulate a gift</h2><button class="text-btn" id="fill-gap">Cover full gap</button></div>
+                <form id="gift-form" novalidate autocomplete="off">
+                  <fieldset id="gift-fields">
+                    <legend class="sr">Choose a simulated contribution</legend>
+                    <div class="presets">
+                      <button type="button" data-amount="15">$15</button>
+                      <button type="button" data-amount="30">$30</button>
+                      <button type="button" data-amount="60">$60</button>
+                      <button type="button" data-amount="100">$100</button>
+                    </div>
+                    <label class="money"><span>$</span><input id="amount" aria-label="Gift amount in US dollars" aria-describedby="gift-error" type="text" inputmode="decimal" placeholder="Custom amount"><span>USD</span></label>
+                    <p class="error" id="gift-error" role="alert"></p>
+                    <button class="primary wide" type="submit"><svg class="icon"><use href="#heart"/></svg>Preview gift</button>
+                  </fieldset>
+                </form>
+              </div>
+              <div id="review" hidden>
+                <h2 tabindex="-1">Review simulated gift</h2>
+                <dl>
+                  <div><dt>Your simulated gift</dt><dd id="pending"></dd></div>
+                  <div><dt>Remaining after gift</dt><dd id="after"></dd></div>
+                </dl>
+                <button id="confirm" class="primary wide"></button>
+                <button id="cancel" class="text-btn wide">Change amount</button>
+              </div>
+              <div id="receipt" hidden>
+                <h2 tabindex="-1">Simulation receipt</h2>
+                <p id="receipt-text"></p>
+                <button id="another" class="primary wide">Simulate another gift</button>
+              </div>
+              <p id="closed" hidden></p>
+              <p class="safety"><svg class="icon"><use href="#shield"/></svg>Simulation only. No real payment.</p>
+            </div>
+          </section>
+          <button id="reveal" class="surface wide" data-open="outcomes">
+            <svg class="icon"><use href="#eye"/></svg>
+            <span>Reveal actual arrivals</span>
+            <svg class="icon"><use href="#arrow"/></svg>
+          </button>
+          <p id="restore-hint" hidden>Reset to the original week to see recorded arrivals.</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap line">
+    <span>Historical data from <a href="https://data.austintexas.gov/d/wter-evkm" target="_blank" rel="noopener noreferrer">Austin Animal Center</a> · <a href="https://data.austintexas.gov/api/views/wter-evkm.json" target="_blank" rel="noopener noreferrer">Public domain</a></span>
+    <span>Fictional costs and commitments in USD</span>
+  </footer>
+  <dialog id="forecast-editor" aria-labelledby="input-title" class="editor">
+    <h2 id="input-title">Edit forecast inputs</h2>
+    <p>Enter 0–500 arrivals per week. Unusual inputs can make forecasts unreliable. Edits clear simulated gifts and hide historical results.</p>
+    <label class="field">Forecast Monday<input id="monday" type="date" required></label>
+    <div class="input-grid" id="history-fields">
+      <span>Prior weeks</span><b>Cats</b><b>Dogs</b>
+    </div>
+    <p class="fine">The model uses recent counts and seasonality. The 52-week count affects only the seasonal baseline.</p>
+    <p class="fine" id="live-baselines"></p>
+    <div class="editor-status" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div class="line actions">
+      <button class="text-btn reset">Reset to original</button>
+      <button class="primary done">Done</button>
+    </div>
+  </dialog>
+  <dialog id="budget-editor" aria-labelledby="cost-title" class="editor">
+    <h2 id="cost-title">Edit care budget</h2>
+    <p>Set fictional care costs from $0 to $1,000 USD per animal. Edits clear simulated gifts and hide historical results.</p>
+    <div class="pair">
+      <label class="field">Cost per cat<input id="Cat-input" inputmode="decimal" autocomplete="off"></label>
+      <label class="field">Cost per dog<input id="Dog-input" inputmode="decimal" autocomplete="off"></label>
+    </div>
+    <div class="line commitment-label"><label for="commit-input">Existing commitments</label><span class="tag" id="editor-mode"></span></div>
+    <input id="commit-input" inputmode="decimal" aria-describedby="commit-help" autocomplete="off">
+    <p class="fine" id="commit-help">Automatic commitments cover 80% of the care cost based on four-week averages, rounded to whole animals. Enter up to $10,000,000 to set a manual amount.</p>
+    <button id="auto" class="text-btn">Use automatic commitments</button>
+    <div class="editor-status" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div class="line actions">
+      <button class="text-btn reset">Reset to original</button>
+      <button class="primary done">Done</button>
+    </div>
+  </dialog>
+  <dialog id="outcomes" aria-labelledby="outcome-title">
+    <h2 id="outcome-title">Recorded arrivals</h2>
+    <p id="actual-summary"></p>
+    <div id="comparisons"></div>
+    <h3>First-day funding gap</h3>
+    <p id="outcome-costs"></p>
+    <dl id="reveal-gaps"></dl>
+  </dialog>
+  <dialog id="method" aria-labelledby="method-title">
+    <h2 id="method-title">Method &amp; results</h2>
+    <p>First Day Fund estimates how much a shelter might need to assess incoming stray cats and dogs. It replays historical weeks. All money is simulated.</p>
+    <h3>From arrivals to an appeal</h3>
+    <p>Two Poisson models run in your browser using recent admissions and the season. We multiply rounded forecasts by first-day costs and subtract commitments and simulated gifts. The appeal closes when that gap reaches zero.</p>
+    <h3>What happened in testing?</h3>
+    <p>We trained through 2021, selected models on 2022, and used 2023 errors to set 80% prediction ranges. We tested on 55 eligible weeks in 2024–April 2025 at one Austin shelter. MAE is the average absolute difference between estimates and recorded counts.</p>
+    <table>
+      <thead><tr><th>Species</th><th>Model MAE</th><th>B1 MAE</th><th>Coverage</th></tr></thead>
+      <tbody>
+        <tr><th>Cats</th><td>24.304</td><td>23.305</td><td>40/55 (72.73%)</td></tr>
+        <tr><th>Dogs</th><td>10.895</td><td>10.705</td><td>45/55 (81.82%)</td></tr>
+      </tbody>
+    </table>
+    <p>Both models had higher count errors than the four-week average (B1). The second baseline (B2) repeats arrivals from 52 weeks earlier. Reporting gaps and changing intake patterns make 80% coverage uncertain.</p>
+    <h3>Simulated funding-gap error</h3>
+    <p>At $30 per cat and $40 per dog, with 80% of B1 costs committed, pooled gap MAE was <b>$682.11</b>. This was 12.81% lower than B1 ($782.29) and 12.36% lower than B2 ($778.33).</p>
+    <p>These results depend on fictional budgets. Underestimating cats and overestimating dogs may partly cancel out. Transfer to Malaysia remains unvalidated. Real donor conversion and funds raised are unknown.</p>
+    <p class="fine">Source · City of Austin, <a href="https://data.austintexas.gov/d/wter-evkm" target="_blank" rel="noopener noreferrer">Animal Center Intakes</a> · <a href="https://data.austintexas.gov/api/views/wter-evkm.json" target="_blank" rel="noopener noreferrer">Public domain license</a></p>
+  </dialog>
+</body>
+</html>
