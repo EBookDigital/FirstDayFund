@@ -8,9 +8,9 @@ Shelters need supplies ready before the first stray arrives on Monday. Ask for t
 
 [First Day Fund](https://ebookdigital.github.io/FirstDayFund/) helps a shelter decide what to ask for. Two Poisson models forecast weekly stray cat and dog arrivals in the browser. The prototype prices first-day care and caps the appeal at the shortfall. Donors can inspect the calculation before giving.
 
-Across 55 Austin test weeks, the models reduced mean absolute error in the simulated funding gap by 12.81% versus a four-week mean despite worse forecasts for both species. The difference came partly from errors cancelling across a shared budget.
+Across 55 Austin test weeks, the models reduced mean absolute error in the simulated funding gap by 12.81% versus a four-week mean despite worse forecasts for both species. Opposing errors partly cancelled.
 
-For the week of 5 February 2024 in Austin, three forecasts imply targets of **USD 740, USD 1,270 or USD 1,960** under identical budget assumptions. Which would you approve?
+For 5–11 February 2024, three forecasts imply targets of **USD 740, USD 1,270 or USD 1,960** under identical budget assumptions. Which would you approve?
 
 **Every budget, gift and receipt is simulated. The demo has raised USD 0.**
 
@@ -52,7 +52,7 @@ On **55 paired held-out weeks** in 2024 through April 2025, **both species model
 
 **The ranking reverses before commitments enter the calculation.** Adding each species' absolute cost error favors B1. Combining the signed errors first favors the models. On average they underestimated cats by 7.249 and overestimated dogs by 6.478 per week. Those errors partially cancel in a shared budget. A shelter purchasing species-specific supplies cannot rely on that offset, which may disappear elsewhere.
 
-We then subtracted identical weekly commitments from each method's costs and the cost implied by recorded arrivals. We floored each gap at zero before comparing them. Pooled funding-gap MAE was **USD 682.11**, down **12.81% against B1 and 12.36% against B2**.
+We subtracted the same commitments from each forecast budget and the budget implied by recorded counts. We floored gaps at zero. Pooled funding-gap MAE was **USD 682.11**, down **12.81% against B1 and 12.36% against B2**. Against B2, the models had 27 smaller weekly errors, 27 larger errors and one tie. The size of each miss mattered.
 
 The models had lower pooled MAE in **all seven retrospective financial scenarios**, with gains of 6.52–12.81% against B1 and 4.02–18.44% against B2. These scenarios reuse the same weeks. Halving or doubling both prices simply rescales errors. Reversing the price ratio narrowed the advantage. The comparisons establish neither independent replication nor statistical superiority.
 
@@ -64,21 +64,21 @@ The nominal 80% intervals used the 35th smallest absolute calibration error for 
 
 ## What would reach the shelter?
 
-In an authorized deployment, individual donors would give directly to the shelter through its approved checkout. The platform would take no revenue.
+An explicit cap could reassure donors worried about overfunding. In a pilot, donors would pay the shelter directly through its approved checkout. The platform would take no share.
 
-Suppose 1% of 1,000 monthly active users gave USD 10 each. The January 2025 replay's USD 866 cap accommodates all ten gifts. From **USD 100 in hypothetical gross contributions**, a fictional processing fee of 3% plus USD 0.30 per gift would cost USD 6. A 5% administration reserve leaves **USD 89 for care**. Meeting a gross target could still leave a shortfall after fees. No donor conversion has been measured.
+Suppose 1% of 1,000 monthly active users gave USD 10 each. All ten gifts fit the USD 866 cap in the 27 January 2025 replay. From **USD 100 in hypothetical gross contributions**, a fictional processing fee of 3% plus USD 0.30 per gift would cost USD 6. A 5% administration reserve leaves **USD 89 for care**. Meeting a gross target could still leave a shortfall after fees. No donor conversion has been measured.
 
 ## Budget deployment
 
 Native JavaScript runs both models without backend inference, paid APIs or third-party runtime dependencies. Five assets total **65,764 bytes**. Including the root redirect, an uncached visit takes six requests and 66,070 uncompressed bytes. Under current [GitHub Pages terms](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits), estimated monthly demo hosting and server inference cost **USD 0 per 1,000 active users**. Live payment operations remain unpriced.
 
-The median time to a visible funding gap was 770 ms across five fresh Chromium sessions on the public site. The smallest sampled mobile control dimension was 44 px. These [browser checks](https://github.com/EBookDigital/FirstDayFund/blob/main/TEST_DEPLOYMENT_REPORT.md) used emulation. Automated tests passed (18/18).
+The median time to a visible funding gap was 770 ms across five fresh Chromium sessions on the public site. The smallest control dimension sampled in [mobile emulation](https://github.com/EBookDigital/FirstDayFund/blob/main/TEST_DEPLOYMENT_REPORT.md) was 44 px. Automated tests passed (18/18).
 
 ## A shelter pilot
 
-There is no verified shelter partnership or independent Malaysian validation. Human usability testing and shelter feedback are pending. We would ask volunteers to explain the target, complete a simulated gift and say whether money moved. We would ask shelter staff to check forecasts and costs against local records.
+We have no verified shelter partner or Malaysian validation. Usability and shelter reviews are pending. Can volunteers explain the gap, complete checkout unaided and recognize the simulation? Can staff verify prices and forecast accuracy locally?
 
-The demo cap applies only within one browser session. A pilot would require shelter approval, a shared server-side cap, duplicate payment checks, reconciliation, surplus rules and privacy safeguards.
+The demo cap applies per browser session. A pilot needs shelter approval, rate limits against bots, a shared server-side cap, duplicate payment checks, reconciliation, surplus rules and privacy safeguards.
 
 ## Reproduce the work
 
