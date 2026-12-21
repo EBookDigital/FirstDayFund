@@ -2,11 +2,11 @@
 
 **Current stage** — 8 of 8, final audit · 21 December 2026 UTC
 
-**Stage status** — PARTIAL
+**Stage status** — AWAITING USER ACTION
 
 ## Completed and confirmed
 
-- **First Day Fund** targets Main Track and Budget Deployment. [Kaggle](https://www.kaggle.com/competitions/petfinder-ai-fur-good/overview) deadline 28 February 2027 at 23:59 UTC. Video screens the Top 100. Keep links live through judging. Never access live PetFinder.my.
+- **First Day Fund** targets Main Track and Budget Deployment. [Kaggle](https://www.kaggle.com/competitions/petfinder-ai-fur-good/overview) deadline 28 February 2027 at 23:59 UTC, 1 March at 07:59 MYT. Video screens the Top 100. Keep links live through judging. Never access live PetFinder.my.
 - [Austin intake metadata](https://data.austintexas.gov/api/views/wter-evkm.json) confirms Public Domain. Both snapshots reconcile against 53,615 stray cat and 63,869 stray dog admissions.
 
 ## Locked scope
@@ -25,10 +25,6 @@ One weekly appeal for first-day stray cat and dog care. Browser forecasts drive 
 
 Frozen [model](artifacts/model.json) SHA-256 `265a3cb99fb050b1f8937d5abde3c837f8155809a6dc589b49db2dc22b281b3f`. See [MODEL_REPORT.md](MODEL_REPORT.md) and [src/train_model.py](src/train_model.py).
 
-## Reproduce
-
-Follow [README](README.md). Both model copies match.
-
 ## Stage 5 results
 
 - `python3 -B src/evaluate_economics.py` reproduced the original MAEs, 21 method/scenario combinations and 15 [donation projections](ECONOMICS_REPORT.md).
@@ -39,7 +35,7 @@ Follow [README](README.md). Both model copies match.
 
 [GitHub](https://github.com/EBookDigital/FirstDayFund) and [public demo](https://ebookdigital.github.io/FirstDayFund/) use Pages on main at root. App tree `44febc9` matches gh-pages. [Optimization](STAGE6_OPTIMIZATION_REPORT.md) and [deployment tests](TEST_DEPLOYMENT_REPORT.md) cover HTTPS, simulations, recovery and browser emulation. 18/18 tests, 65,764 asset bytes, 66,070 bytes including redirect, six requests, 770 ms median across five runs.
 
-Human and shelter validation **PENDING**. Invite 5–10 consenting adults and an independent shelter representative using the [protocol](USER_VALIDATION.md). No outreach sent.
+Human and shelter validation **PENDING**. Invite 5–10 consenting adults and an independent shelter representative using the [protocol](USER_VALIDATION.md).
 
 ## Stage 7
 
@@ -47,4 +43,6 @@ Human and shelter validation **PENDING**. Invite 5–10 consenting adults and an
 
 ## Stage 8
 
-Recovered clean local and remote `f01ee46`. Both hashes reproduced from raw inputs in isolation. Two offline notebook runs passed. The run with Node matched all 30 saved outputs across 22 code cells including six figures. 18/18 tests and all seven budgets reproduced. Rechecked signed-out public assets, browser journeys and failure recovery. All eight zero-need weeks triggered simulated appeals of USD 436–1,740. Updated the opening, risk and AI disclosures. Final Writeup has 1,391 words. Verified 27 lower weekly errors, 27 higher and one tie against B2. Host confirms automatic category award consideration. Final handoff in progress.
+Verified `f01ee46` and [final package](https://github.com/EBookDigital/FirstDayFund/tree/c7b84b0952b824b974c60b3cb74bb3e252343fdd/submission). Both hashes reproduced from raw inputs in isolation. Two offline notebook runs passed. The run with Node matched all 30 saved outputs across 22 code cells including six figures. 18/18 tests and all seven budgets reproduced. Rechecked signed-out public assets, browser journeys and failure recovery. All eight zero-need weeks triggered simulated appeals of USD 436–1,740. Updated the opening, risk and AI disclosures. Final Writeup has 1,391 words. Verified 27 lower weekly errors, 27 higher and one tie against B2. Host confirms automatic category award consideration. [Audit](submission/FINAL_AUDIT_REPORT.md) estimates 68–79/100 internally, conditional on eligibility and publication.
+
+[Owner checklist](submission/FINAL_SUBMISSION_CHECKLIST.md) covers registration, identity, team, rights and outstanding links. Publish Kaggle early, before the unconfirmed 22 February 2027 07:59:59 MYT cutoff. Verify both public URLs signed out. No final submission without explicit approval. [Latest SHA](https://api.github.com/repos/EBookDigital/FirstDayFund/commits/main).

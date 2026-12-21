@@ -2,7 +2,7 @@
 
 **Stage 7 — AWAITING USER ACTION** · Rechecked 21 December 2026 UTC
 
-**No competition entry has been submitted.** The [public repository](https://github.com/EBookDigital/FirstDayFund) and [working demo](https://ebookdigital.github.io/FirstDayFund/) are accessible without sign-in. [Download the prepared materials](https://github.com/EBookDigital/FirstDayFund/tree/main/submission) from the submission directory. The app still serves the Stage 6 assets.
+See the [final field map and approval gate](FINAL_SUBMISSION_CHECKLIST.md) and [audit evidence](FINAL_AUDIT_REPORT.md). No official submission was made during this audit. The [public repository](https://github.com/EBookDigital/FirstDayFund) and [working demo](https://ebookdigital.github.io/FirstDayFund/) are accessible without sign-in. [Download the prepared materials](https://github.com/EBookDigital/FirstDayFund/tree/main/submission) from the submission directory. The app still serves the Stage 6 assets.
 
 ## Inventory
 
