@@ -1,6 +1,6 @@
 # First Day Fund · Submission checklist
 
-**Stage 7 — AWAITING USER ACTION** · 20 December 2026 UTC
+**Stage 7 — AWAITING USER ACTION** · Rechecked 21 December 2026 UTC
 
 **No competition entry has been submitted.** The [public repository](https://github.com/EBookDigital/FirstDayFund) and [working demo](https://ebookdigital.github.io/FirstDayFund/) are accessible without sign-in. [Download the prepared materials](https://github.com/EBookDigital/FirstDayFund/tree/main/submission) from the submission directory. The app still serves the Stage 6 assets.
 
@@ -11,7 +11,7 @@ Paths below are relative to `submission/`. Each file link points to the public s
 | Artifact | Verification | Remaining action |
 |---|---|---|
 | [First_Day_Fund.ipynb](First_Day_Fund.ipynb) | Executed twice on local CPU. 22/22 code cells, six figures, one run with no Node or network. [Download notebook](https://raw.githubusercontent.com/EBookDigital/FirstDayFund/main/submission/First_Day_Fund.ipynb) | Owner must publish and verify on Kaggle. |
-| [KAGGLE_WRITEUP.md](KAGGLE_WRITEUP.md) | Prepared, 1,348 whitespace-delimited words including Markdown. Checked against the notebook, README, app and [Stage 6 audit](../STAGE6_OPTIMIZATION_REPORT.md). | Add the real public Kaggle Notebook link once available. Check the editor count. Keep the entry unsubmitted. |
+| [KAGGLE_WRITEUP.md](KAGGLE_WRITEUP.md) | Prepared, 1,393 whitespace-delimited words including Markdown. Checked against the notebook, README, app and [Stage 6 audit](../STAGE6_OPTIMIZATION_REPORT.md). | Add the real public Kaggle Notebook link once available. Check the editor count. Keep the entry unsubmitted. |
 | [media/cover.png](media/cover.png) | Reviewed 1920 × 1080 original AI-assisted illustration and title. | Use as gallery cover. Check editor crop. |
 | [media/dashboard.png](media/dashboard.png) | Public February replay, USD 1,270 opening balance. | Gallery 1 |
 | [media/mobile_inputs.png](media/mobile_inputs.png) | Emulated mobile editor, 66 entered, 56 forecast. | Gallery 2 |

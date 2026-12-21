@@ -1,8 +1,8 @@
 # Project state
 
-**Current stage** — 7 of 8, competition submission materials · 20 December 2026 UTC
+**Current stage** — 8 of 8, final audit · 21 December 2026 UTC
 
-**Stage status** — AWAITING USER ACTION
+**Stage status** — PARTIAL
 
 ## Completed and confirmed
 
@@ -43,12 +43,8 @@ Human and shelter validation **PENDING**. Invite 5–10 consenting adults and an
 
 ## Stage 7
 
-Recovered unpublished drafts against `836ad57`. [Notebook](submission/First_Day_Fund.ipynb) refreshed for the optimized app. Two local CPU runs passed, including offline without Node. 22/22 code cells, six figures and exact data/model hashes. Exclude submission materials from the Pages build. No entry submitted.
+**AWAITING USER ACTION**. The [notebook](submission/First_Day_Fund.ipynb), [Writeup](submission/KAGGLE_WRITEUP.md), [media](submission/media/), [script](submission/DEMO_SCRIPT.md) and [173-second video](submission/First_Day_Fund_Demo.mp4) are in GitHub. No verified Kaggle Notebook or YouTube URL. No entry submitted.
 
-[Writeup](submission/KAGGLE_WRITEUP.md) revised to 1,348 words including the cost decomposition, eight false appeals, test limitations and updated deployment measurements.
+## Stage 8
 
-Original 1920 × 1080 cover retained. Reviewed four new [screenshots](submission/media/) from the verified public app, including the paired outcome and methodology views.
-
-[Script](submission/DEMO_SCRIPT.md) and [video](submission/First_Day_Fund_Demo.mp4) use a fresh public recording, 318 narrated words and captions. 173 s at 1080p. Full FFmpeg decode and six Chromium playback points passed. Published to [GitHub](https://github.com/EBookDigital/FirstDayFund/tree/main/submission) through `c9d9b27`. All nine content files matched anonymous downloads.
-
-[Checklist](submission/SUBMISSION_CHECKLIST.md) contains the official checks and owner steps. Publish the offline notebook on Kaggle and the MP4 on YouTube. Return both public URLs for verification. No Stage 8 work started.
+Recovered clean local and remote `f01ee46`. Both hashes reproduced from raw inputs in isolation. Two offline notebook runs passed. The run with Node matched all 30 saved outputs across 22 code cells including six figures. 18/18 tests and all seven budgets reproduced. Rechecked signed-out public assets, browser journeys and failure recovery. All eight zero-need weeks triggered simulated appeals of USD 436–1,740. Updated the opening, risk and AI disclosures. Rules, media and final handoff checks in progress.

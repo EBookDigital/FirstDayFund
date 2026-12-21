@@ -6,7 +6,9 @@
 
 Shelters need supplies ready before the first stray arrives on Monday. Ask for too little and staff may face a shortfall. Ask for too much and donors may fund a need that was already covered.
 
-[First Day Fund](https://ebookdigital.github.io/FirstDayFund/) helps a shelter decide what to ask for. The prototype forecasts one week of cat and dog admissions directly in the browser, prices first-day care and caps a digital appeal at the amount still needed. Donors can inspect the calculation and see what their gift would change.
+[First Day Fund](https://ebookdigital.github.io/FirstDayFund/) helps a shelter decide what to ask for. Two Poisson models forecast weekly stray cat and dog arrivals in the browser. The prototype prices first-day care and caps the appeal at the shortfall. Donors can inspect the calculation before giving.
+
+Across 55 Austin test weeks, the models reduced mean absolute error in the simulated funding gap by 12.81% versus a four-week mean despite worse forecasts for both species. The difference came partly from errors cancelling across a shared budget.
 
 For the week of 5 February 2024 in Austin, three forecasts imply targets of **USD 740, USD 1,270 or USD 1,960** under identical budget assumptions. Which would you approve?
 
@@ -56,7 +58,7 @@ The models had lower pooled MAE in **all seven retrospective financial scenarios
 
 ## When should a shelter intervene?
 
-The model under-asked in **29 of 55 weeks** and over-asked in 25. In **all eight weeks** when recorded counts implied no funding need, it would have opened an appeal. A cap limits gifts to the forecast. It cannot correct a mistaken forecast.
+The model under-asked in **29 of 55 weeks** and over-asked in 25. In **all eight weeks** when recorded counts implied no funding need, it would have requested between USD 436 and USD 1,740. A cap limits gifts to the forecast. It cannot correct a mistaken forecast.
 
 The nominal 80% intervals used the 35th smallest absolute calibration error for each species. They covered **40/55 cat weeks** and **45/55 dog weeks**. Serial dependence, incomplete reporting and changes in intake patterns limit coverage. Staff should review each target against current funds and capacity before inviting donations.
 
@@ -80,4 +82,4 @@ The demo cap applies only within one browser session. A pilot would require shel
 
 ## Reproduce the work
 
-The [notebook source](https://github.com/EBookDigital/FirstDayFund/blob/main/submission/First_Day_Fund.ipynb) and [public repository](https://github.com/EBookDigital/FirstDayFund) document the forecasts, financial comparisons and browser export. The project shares original code under MIT and documentation under CC BY 4.0. AI assistance supported engineering, testing, writing and media preparation.
+The [notebook source](https://github.com/EBookDigital/FirstDayFund/blob/main/submission/First_Day_Fund.ipynb) and [public repository](https://github.com/EBookDigital/FirstDayFund) document the forecasts, financial comparisons and browser export. The project shares original code under MIT and documentation under CC BY 4.0. Codex assisted with engineering, analysis, testing and writing. OpenAI generated the cover illustration. Kokoro synthesized the English narration.
